@@ -1,0 +1,177 @@
+"15 digits, starting and ending with 3.",15 رقمًا، يبدأ بالرقم 3 وينتهي به.
+4 digits.,4 أرقام.
+5 digits.,5 أرقام.
+"<b>KSA Prepayment Settings</b> exist for your company, and the order's VAT template has a Tax Category with a <b>ZATCA Category (Prepayment XML)</b>.",توجد <b>إعدادات الدفع المسبق</b> لشركتك، وقالب ضريبة القيمة المضافة في الطلب مرتبط بفئة ضريبية محدد لها <b>فئة ZATCA (فاتورة الدفع المسبق)</b>.
+"<b>KSA Prepayment Settings</b> exist for your company, with the seller's name, VAT number, commercial registration and address.",توجد <b>إعدادات الدفع المسبق</b> لشركتك، وفيها اسم البائع ورقم التسجيل الضريبي والسجل التجاري والعنوان.
+<b>Payment Type</b>: Receive. <b>Party Type</b>: Customer. <b>Party</b>: the customer who paid.,<b>نوع الدفع</b>: تسلم. <b>نوع الطرف</b>: العميل. <b>الطرف المعني</b>: العميل الذي دفع.
+"<b>Save</b> and check the VAT: for 10,000 at 15%, the VAT is 1,304.35 and the taxable amount 8,695.65.","اضغط <b>حفظ</b> وتحقق من الضريبة: لمبلغ 10,000 بنسبة 15% تكون الضريبة 1,304.35 والمبلغ الخاضع للضريبة 8,695.65."
+<b>Submit</b>. The XML is attached to the Payment Entry; download it from <b>Prepayment Invoice > Download XML</b>.,اضغط <b>تسجيل</b>. يُرفق ملف XML بتدوين الدفع، ويمكنك تنزيله من <b>فاتورة الدفع المسبق > تنزيل XML</b>.
+"A prepayment invoice XML was issued for this Payment Entry, so it cannot be cancelled. ZATCA rules ask for a credit note instead. This check can be turned off in {0}.",صدر ملف XML لفاتورة دفع مسبق لهذا التدوين، لذا لا يمكن إلغاؤه. تشترط أنظمة ZATCA إصدار إشعار دائن بدلًا من الإلغاء. يمكن إيقاف هذا التحقق من {0}.
+A prepayment invoice must be a Receive Payment Entry from a Customer.,"يجب أن تكون فاتورة الدفع المسبق تدوين دفع من نوع ""تسلم"" من عميل."
+A prepayment invoice must have exactly one tax row (the VAT); this Payment Entry has {0}.,يجب أن يكون في فاتورة الدفع المسبق صف ضريبة واحد فقط (ضريبة القيمة المضافة)، وفي هذا التدوين {0}.
+A submitted prepayment invoice cannot be cancelled.,لا يمكن إلغاء فاتورة دفع مسبق بعد تسجيلها.
+A submitted prepayment invoice cannot be cancelled; ZATCA rules ask for a credit note instead.,لا يمكن إلغاء فاتورة دفع مسبق بعد تسجيلها؛ تشترط أنظمة ZATCA إصدار إشعار دائن بدلًا من ذلك.
+Additional Street,الشارع الإضافي
+Address Not Found,العنوان غير موجود
+Advance payment for Sales Order {0},دفعة مقدمة لطلب المبيعات {0}
+Amount (VAT Included),المبلغ (شامل ضريبة القيمة المضافة)
+"Before you start (once, by an administrator)",قبل البدء (مرة واحدة، يقوم بها مسؤول النظام)
+Block Cancelling Prepayment Invoices,منع إلغاء فواتير الدفع المسبق
+Building Number,رقم المبنى
+Building Number must be 4 digits (BR-KSA-37).,يجب أن يتكون رقم المبنى من 4 أرقام (BR-KSA-37).
+"Business customers have their VAT number in <b>Tax ID</b>, and an address with <b>Building Number</b> and <b>District</b>.",العملاء من الشركات مسجل لهم رقم ضريبة القيمة المضافة في <b>الرقم الضريبي</b>، ولهم عنوان فيه <b>رقم المبنى</b> و<b>الحي</b>.
+"CRN: Commercial Registration, MOM: MOMRAH license, MLS: MHRSD license, 700: 700 number, SAG: MISA license, OTH: Other.",CRN: السجل التجاري، MOM: ترخيص وزارة الشؤون البلدية، MLS: ترخيص وزارة الموارد البشرية، 700: رقم 700، SAG: ترخيص وزارة الاستثمار، OTH: أخرى.
+"Check the <b>VAT Template</b> (the order's by default), pick the <b>Mode of Payment</b> and adjust the <b>Description</b>.",تحقق من <b>قالب ضريبة القيمة المضافة</b> (قالب الطلب افتراضيًا)، واختر <b>طريقة الدفع</b>، وعدّل <b>الوصف</b> عند الحاجة.
+Choose a Mode of Payment that has an account for your company.,اختر طريقة دفع لها حساب مرتبط بشركتك.
+"Click <b>Create Payment Entry</b>. It opens with the customer, the order, the amount and the VAT row already set.",اضغط <b>إنشاء إدخال الدفع</b>. يُفتح التدوين وفيه العميل والطلب والمبلغ وصف الضريبة جاهزة.
+Collect an advance on this order as a ZATCA prepayment invoice. The XML is created when the Payment Entry is submitted; nothing is sent to ZATCA.,حصّل دفعة مقدمة على هذا الطلب كفاتورة دفع مسبق وفق ZATCA. يُنشأ ملف XML عند تسجيل تدوين الدفع، ولا يُرسل أي شيء إلى ZATCA.
+Collecting an advance on a Sales Order? Use <b>Create > Prepayment Invoice</b> on the order: it fills all of this for you.,تحصّل دفعة مقدمة على طلب مبيعات؟ استخدم <b>انشاء > فاتورة الدفع المسبق</b> من الطلب، فهي تعبئ كل ما سبق تلقائيًا.
+"Correct the customer's Tax ID, or clear it and set a ZATCA Buyer ID instead.",صحّح الرقم الضريبي للعميل، أو امسحه وأدخل معرّف المشتري لدى ZATCA بدلًا منه.
+Country Code,رمز الدولة
+"Country Code must be a 2 letter ISO code, such as SA.",يجب أن يكون رمز الدولة رمز ISO من حرفين، مثل SA.
+Create Prepayment Invoice,إنشاء فاتورة دفع مسبق
+Customer address is mandatory for a standard invoice; please add an address to customer {0}.,عنوان العميل إلزامي في الفاتورة الضريبية؛ يرجى إضافة عنوان للعميل {0}.
+Customer address is mandatory... / Invalid Customer Address,عنوان العميل إلزامي... / عنوان العميل غير صالح
+"Customer {0} needs a VAT number in Tax ID, or a ZATCA Buyer ID, for a standard invoice.",يحتاج العميل {0} إلى رقم ضريبة القيمة المضافة في الرقم الضريبي، أو معرّف مشتري لدى ZATCA، لإصدار فاتورة ضريبية.
+District,الحي
+Download XML,تنزيل XML
+"Enter the <b>Amount</b> the customer pays now, <b>including VAT</b>. It starts at what is left to collect on the order.",أدخل <b>المبلغ</b> الذي يدفعه العميل الآن <b>شاملًا ضريبة القيمة المضافة</b>. القيمة الافتراضية هي المتبقي للتحصيل على الطلب.
+"Enter the <b>Paid Amount</b>: what the customer paid, <b>including VAT</b>.",أدخل <b>المبلغ المدفوع</b>: ما دفعه العميل <b>شاملًا ضريبة القيمة المضافة</b>.
+"For a prepayment invoice, the tax row must be either...",في فاتورة الدفع المسبق، يجب أن يكون صف الضريبة إما...
+"For a prepayment invoice, the tax row must be either:<br>&bull; <b>On Paid Amount</b>, Add, with <b>Considered In Paid Amount</b> ticked, or<br>&bull; <b>Actual</b>, Deduct, without Considered In Paid Amount, with the VAT typed in.",في فاتورة الدفع المسبق، يجب أن يكون صف الضريبة إما:<br>&bull; <b>On Paid Amount</b>، إضافة، مع تفعيل <b>Considered In Paid Amount</b>، أو<br>&bull; <b>الفعلية</b>، خصم، دون تفعيل Considered In Paid Amount، مع إدخال مبلغ الضريبة يدويًا.
+"For another prepayment on the same order, start again from step 1: the amount left to collect is updated.",لدفعة مقدمة أخرى على الطلب نفسه، ابدأ من الخطوة 1 مجددًا: يُحدَّث المبلغ المتبقي للتحصيل تلقائيًا.
+Good to know,معلومات مفيدة
+If you see this message,إذا ظهرت لك هذه الرسالة
+Invalid Amount,مبلغ غير صالح
+Invalid Customer Address,عنوان العميل غير صالح
+Invalid Customer VAT Number,رقم ضريبة القيمة المضافة للعميل غير صالح
+Invalid Prepayment Invoice,فاتورة دفع مسبق غير صالحة
+Invalid Seller Details,بيانات البائع غير صالحة
+Invalid Tax Row,صف الضريبة غير صالح
+Invalid Tax Template,قالب الضريبة غير صالح
+Invalid Taxes,الضرائب غير صالحة
+Invalid VAT Rate,نسبة ضريبة القيمة المضافة غير صالحة
+Invoice Chain,تسلسل الفواتير
+Invoice Counter (ICV),عداد الفواتير (ICV)
+Invoice Hash,تجزئة الفاتورة
+Invoice Mode,نوع الفواتير
+Invoice Type Code,رمز نوع الفاتورة
+Invoice XML,ملف XML للفاتورة
+KSA Prepayment,الدفع المسبق (السعودية)
+KSA Prepayment Settings,إعدادات الدفع المسبق
+Kept as generated: the XSS filter would strip its tags.,يُحفظ كما أُنشئ: مرشّح XSS كان سيحذف وسومه.
+Left to collect on this order: {0},المتبقي للتحصيل على هذا الطلب: {0}
+"Legal name, as registered for VAT.",الاسم القانوني كما هو مسجل في ضريبة القيمة المضافة.
+Let the system decide (both),يحدد النظام (كلاهما)
+"Let the system decide: standard (B2B) when the customer has a VAT number in Tax ID or a ZATCA Buyer ID, simplified (B2C) otherwise.",يحدد النظام: فاتورة ضريبية (B2B) إذا كان للعميل رقم ضريبة القيمة المضافة في الرقم الضريبي أو معرّف مشتري لدى ZATCA، وفاتورة ضريبية مبسطة (B2C) فيما عدا ذلك.
+Letters and digits only.,أحرف وأرقام فقط.
+Lower the amount to what is left to collect.,خفّض المبلغ إلى المتبقي للتحصيل.
+Missing Buyer Identification,هوية المشتري غير موجودة
+Missing KSA Prepayment Settings,إعدادات الدفع المسبق غير موجودة
+Missing Tax Category,الفئة الضريبية غير موجودة
+Missing Tax Template,قالب الضريبة غير موجود
+Missing ZATCA Category,فئة ZATCA غير محددة
+Nothing is left to collect on this Sales Order.,لم يتبقَّ شيء للتحصيل على طلب المبيعات هذا.
+"Once its XML is issued, a prepayment Payment Entry can't be cancelled, as in ksa_compliance.",بعد إصدار ملف XML لا يمكن إلغاء تدوين الدفع المسبق، كما في ksa_compliance.
+"Open the tax row and set <b>Type</b>: On Paid Amount, <b>Add Or Deduct</b>: Add, and tick <b>Considered In Paid Amount</b>.",افتح صف الضريبة واضبط <b>النوع</b>: On Paid Amount، و<b>إضافة أو خَصْم</b>: إضافة، وفعّل <b>Considered In Paid Amount</b>.
+"Pick a Mode of Payment with a default account, or set a default cash account on company {0}.",اختر طريقة دفع لها حساب افتراضي، أو حدد حساب نقدية افتراضيًا للشركة {0}.
+Pick a Mode of Payment with a default account...,اختر طريقة دفع لها حساب افتراضي...
+Pick the <b>Mode of Payment</b> and check <b>Account Paid To</b>.,اختر <b>طريقة الدفع</b> وتحقق من <b>حساب مدفوع ل</b>.
+Pick your VAT template in <b>Sales Taxes and Charges Template</b>.,اختر قالب ضريبة القيمة المضافة في <b>قالب الضرائب والرسوم على المبيعات</b>.
+Please choose a Sales Taxes and Charges Template for the prepayment VAT.,يرجى اختيار قالب الضرائب والرسوم على المبيعات لضريبة الدفعة المقدمة.
+Please create KSA Prepayment Settings... / Missing ZATCA Category,يرجى إنشاء إعدادات الدفع المسبق... / فئة ZATCA غير محددة
+Please create {0} for company {1} before issuing prepayment invoices.,يرجى إنشاء {0} للشركة {1} قبل إصدار فواتير الدفع المسبق.
+Please set Address Line 1 on the customer address.,يرجى تعبئة سطر العنوان 1 في عنوان العميل.
+Please set ZATCA Category (Prepayment XML) on Tax Category {0}.,يرجى تحديد فئة ZATCA (فاتورة الدفع المسبق) في الفئة الضريبية {0}.
+Please set a 4 digit Building Number on the customer address.,يرجى إدخال رقم مبنى من 4 أرقام في عنوان العميل.
+Please set a 5 digit postal code on the customer address.,يرجى إدخال رمز بريدي من 5 أرقام في عنوان العميل.
+Please set a Tax Category on Sales Taxes and Charges Template {0}.,يرجى تحديد الفئة الضريبية في قالب الضرائب والرسوم على المبيعات {0}.
+Please set the District on the customer address.,يرجى تعبئة الحي في عنوان العميل.
+Please set the city on the customer address.,يرجى تعبئة المدينة في عنوان العميل.
+Please set the country on the customer address.,يرجى تعبئة الدولة في عنوان العميل.
+Postal Code must be 5 digits (BR-KSA-66).,يجب أن يتكون الرمز البريدي من 5 أرقام (BR-KSA-66).
+Prepayment Guide,دليل الدفع المسبق
+Prepayment Invoice,فاتورة الدفع المسبق
+Prepayment Invoice Guide,دليل فاتورة الدفع المسبق
+Prepayment Invoice XML,ملف XML لفاتورة الدفع المسبق
+Prepayment Invoice XML records cannot be deleted; they form the invoice chain.,لا يمكن حذف سجلات ملفات XML لفواتير الدفع المسبق؛ فهي تشكّل تسلسل الفواتير.
+Prepayment Invoices Disabled,فواتير الدفع المسبق معطّلة
+Prepayment invoice XML generated (ICV {0}) and attached to this Payment Entry.,أُنشئ ملف XML لفاتورة الدفع المسبق (ICV {0}) وأُرفق بهذا التدوين.
+"Prepayment invoice XML issued: {0}, ICV {1}. Not sent to Fatoora.",صدر ملف XML لفاتورة الدفع المسبق: {0}، ICV {1}. لم يُرسل إلى فاتورة.
+Prepayment invoices are disabled in {0}.,فواتير الدفع المسبق معطّلة في {0}.
+Prepayment invoices are numbered in sequence (ICV) for each company; all of them are listed in <b>Prepayment Invoice XML</b>.,تُرقّم فواتير الدفع المسبق تسلسليًا (ICV) لكل شركة، وتجدها جميعًا في <b>ملف XML لفاتورة الدفع المسبق</b>.
+Previous Invoice Hash (PIH),تجزئة الفاتورة السابقة (PIH)
+Province / State,المنطقة
+"Review it, <b>Save</b>, then <b>Submit</b>. The XML is attached to the Payment Entry.",راجعه، ثم اضغط <b>حفظ</b> ثم <b>تسجيل</b>. يُرفق ملف XML بتدوين الدفع.
+Sales Order {0} must be submitted and open.,يجب أن يكون طلب المبيعات {0} مسجلًا ومفتوحًا.
+Sales Taxes and Charges Template is mandatory for a prepayment invoice.,قالب الضرائب والرسوم على المبيعات إلزامي لفاتورة الدفع المسبق.
+Sales Taxes and Charges Template {0} must have exactly one tax row (the VAT) for a prepayment invoice.,يجب أن يحتوي قالب الضرائب والرسوم على المبيعات {0} على صف ضريبة واحد فقط (ضريبة القيمة المضافة) لفاتورة الدفع المسبق.
+Seller,البائع
+Seller Address,عنوان البائع
+Seller ID Type,نوع معرف البائع
+Seller ID must contain letters and digits only (BR-KSA-08).,يجب أن يحتوي معرف البائع على أحرف وأرقام فقط (BR-KSA-08).
+Seller Name,اسم البائع
+Set the tax row as in step 6.,اضبط صف الضريبة كما في الخطوة 6.
+Show Me On The Form,أرني على النموذج
+Simplified,مبسطة
+Simplified Tax Invoices,فواتير ضريبية مبسطة
+Standard Tax Invoices,فواتير ضريبية
+Street,الشارع
+"Submit the Sales Order, then click <b>Create > Prepayment Invoice</b>.",سجّل طلب المبيعات، ثم اضغط <b>انشاء > فاتورة الدفع المسبق</b>.
+"Tax Category {0} is Standard rate, so the VAT rate on template {1} must be above 0.",الفئة الضريبية {0} بالنسبة الأساسية، لذا يجب أن تكون نسبة الضريبة في القالب {1} أكبر من 0.
+"Tax Category {0} is not Standard rate, so the VAT rate on template {1} must be 0.",الفئة الضريبية {0} ليست بالنسبة الأساسية، لذا يجب أن تكون نسبة الضريبة في القالب {1} صفرًا.
+Tax ID ... is not a Saudi VAT number,الرقم الضريبي ... ليس رقم ضريبة قيمة مضافة سعوديًا
+"Tax ID {0} of customer {1} is not a Saudi VAT number (15 digits, starting and ending with 3). For other customers, clear Tax ID and set ZATCA Buyer ID instead.",الرقم الضريبي {0} للعميل {1} ليس رقم ضريبة قيمة مضافة سعوديًا (15 رقمًا يبدأ بالرقم 3 وينتهي به). للعملاء الآخرين امسح الرقم الضريبي وأدخل معرّف المشتري لدى ZATCA بدلًا منه.
+The Tax Category of your VAT template has a <b>ZATCA Category (Prepayment XML)</b>.,الفئة الضريبية لقالب ضريبة القيمة المضافة محدد لها <b>فئة ZATCA (فاتورة الدفع المسبق)</b>.
+The VAT does not match the rate. Set the tax row as in step 6 and the VAT is computed for you.,مبلغ الضريبة لا يطابق النسبة. اضبط صف الضريبة كما في الخطوة 6 فتُحسب الضريبة تلقائيًا.
+The VAT on this prepayment should be {0}: {1}% included in the paid amount of {2}. The tax row has {3}.,يجب أن تكون ضريبة هذه الدفعة المقدمة {0}: نسبة {1}% مشمولة في المبلغ المدفوع {2}. وصف الضريبة فيه {3}.
+The VAT on this prepayment should be...,يجب أن تكون ضريبة هذه الدفعة المقدمة...
+"The button shows on submitted orders that are not closed, on hold or fully collected.",يظهر الزر في الطلبات المسجلة غير المغلقة وغير المعلقة وغير المحصّلة بالكامل.
+"The customer has a VAT number, so the invoice is a standard (B2B) one: complete the customer address (4 digit Building Number, District, City, 5 digit postal code).",للعميل رقم ضريبة قيمة مضافة، لذا تصدر فاتورة ضريبية (B2B): أكمل عنوان العميل (رقم مبنى من 4 أرقام، الحي، المدينة، رمز بريدي من 5 أرقام).
+The order has no VAT template: pick one in the dialog.,لا يوجد قالب ضريبة في الطلب: اختر قالبًا في النافذة.
+"The order's <b>Advance Paid</b> shows prepayments <b>without VAT</b>: a 5,750 prepayment at 15% shows as 5,000, and the 750 VAT goes to the VAT account. This is normal.","يعرض حقل <b>مسبقا المدفوعة</b> في الطلب الدفعات المقدمة <b>دون ضريبة القيمة المضافة</b>: دفعة 5,750 بنسبة 15% تظهر 5,000، وتذهب الضريبة 750 إلى حساب الضريبة. هذا طبيعي."
+The paid amount of a prepayment invoice must be above 0.,يجب أن يكون المبلغ المدفوع في فاتورة الدفع المسبق أكبر من 0.
+The prepayment amount ... is more than what is left to collect,مبلغ الدفعة المقدمة ... أكبر من المتبقي للتحصيل
+The prepayment amount must be above 0.,يجب أن يكون مبلغ الدفعة المقدمة أكبر من 0.
+The prepayment amount {0} is more than what is left to collect on {1}: {2}.,مبلغ الدفعة المقدمة {0} أكبر من المتبقي للتحصيل على {1}: {2}.
+The setup is not finished: ask your administrator (see Before you start).,الإعداد غير مكتمل: تواصل مع مسؤول النظام (انظر قبل البدء).
+This Action Is Not Allowed,هذا الإجراء غير مسموح
+Tick <b>Prepayment Invoice (ZATCA XML)</b> and write the <b>Prepayment Description</b>; it is written as the invoice line.,فعّل <b>فاتورة الدفع المسبق (ZATCA XML)</b> واكتب <b>وصف الدفعة المقدمة</b>؛ يظهر الوصف كبند في الفاتورة.
+Total With VAT,الإجمالي شامل الضريبة
+Unsupported Currency,عملة غير مدعومة
+Update Address,تحديث العنوان
+"Use this when a customer pays you in advance. When you submit, the ZATCA prepayment invoice XML (type 386) is created and attached to the Payment Entry. Nothing is sent to ZATCA.",استخدم هذا عندما يدفع لك العميل مقدمًا. عند التسجيل يُنشأ ملف XML لفاتورة الدفع المسبق وفق ZATCA (النوع 386) ويُرفق بتدوين الدفع. لا يُرسل أي شيء إلى ZATCA.
+VAT Amount,مبلغ ضريبة القيمة المضافة
+VAT Category Code,رمز فئة الضريبة
+VAT Does Not Match The Rate,الضريبة لا تطابق النسبة
+VAT Rate,نسبة ضريبة القيمة المضافة
+VAT Registration Number,رقم التسجيل الضريبي
+"VAT Registration Number must be 15 digits, starting and ending with 3 (BR-KSA-39/40).",يجب أن يتكون رقم التسجيل الضريبي من 15 رقمًا، يبدأ بالرقم 3 وينتهي به (BR-KSA-39/40).
+VAT Template,قالب ضريبة القيمة المضافة
+View Record,عرض السجل
+XML File,ملف XML
+ZATCA needs the VAT total in SAR. Neither the party account currency {0} nor the company currency {1} is SAR.,تشترط ZATCA إجمالي الضريبة بالريال السعودي، وليست عملة حساب الطرف {0} ولا عملة الشركة {1} بالريال السعودي.
+Prepayment Invoice (ZATCA XML),فاتورة الدفع المسبق (ZATCA XML)
+"<p>On submit, a ZATCA prepayment invoice XML (type 386) is generated and attached to this Payment Entry. It is <b>not</b> sent to Fatoora.</p><p>The paid amount is the prepayment <b>including VAT</b>. Set exactly one tax row from a Sales Taxes and Charges Template, in one of these two ways:</p><ul><li><b>On Paid Amount</b>, Add, with <b>Considered In Paid Amount</b> ticked: ERPNext computes the VAT inside the paid amount.</li><li><b>Actual</b>, Deduct, not considered in paid amount, with the VAT typed in: Paid Amount &minus; Paid Amount &divide; (1 + rate). For 10,000 at 15%: 1,304.35.</li></ul>","<p>عند التسجيل يُنشأ ملف XML لفاتورة الدفع المسبق وفق ZATCA (النوع 386) ويُرفق بهذا التدوين، و<b>لا</b> يُرسل إلى فاتورة.</p><p>المبلغ المدفوع هو الدفعة المقدمة <b>شاملة ضريبة القيمة المضافة</b>. أضف صف ضريبة واحدًا فقط من قالب الضرائب والرسوم على المبيعات بإحدى الطريقتين:</p><ul><li><b>On Paid Amount</b>، إضافة، مع تفعيل <b>Considered In Paid Amount</b>: يحسب النظام الضريبة من داخل المبلغ المدفوع.</li><li><b>الفعلية</b>، خصم، دون تفعيل Considered In Paid Amount، مع إدخال الضريبة يدويًا: المبلغ المدفوع &minus; المبلغ المدفوع &divide; (1 + النسبة). لمبلغ 10,000 بنسبة 15%: 1,304.35.</li></ul>"
+Prepayment Description,وصف الدفعة المقدمة
+Written as the invoice line item name.,يظهر كاسم البند في الفاتورة.
+Issue time of the prepayment invoice. Set to the current time on save when empty.,وقت إصدار فاتورة الدفع المسبق. يُضبط على الوقت الحالي عند الحفظ إذا كان فارغًا.
+ZATCA Category (Prepayment XML),فئة ZATCA (فاتورة الدفع المسبق)
+Exemption Reason,سبب الإعفاء
+ZATCA Buyer ID Type,نوع معرّف المشتري لدى ZATCA
+"Used when the customer has no VAT number in Tax ID. CRN: Commercial Registration, NAT: National ID, IQA: Iqama, PAS: Passport, OTH: Other.",يُستخدم عندما لا يكون للعميل رقم ضريبة قيمة مضافة في الرقم الضريبي. CRN: السجل التجاري، NAT: الهوية الوطنية، IQA: الإقامة، PAS: جواز السفر، OTH: أخرى.
+ZATCA Buyer ID,معرّف المشتري لدى ZATCA
+4 digits. Required on the customer address for standard (B2B) invoices.,4 أرقام. مطلوب في عنوان العميل للفواتير الضريبية (B2B).
+ZATCA Payment Means Code,رمز وسيلة الدفع لدى ZATCA
+"10: Cash, 30: Credit transfer, 42: Payment to bank account, 48: Bank card, 1: Not defined.",10: نقدًا، 30: تحويل دائن، 42: دفع إلى حساب بنكي، 48: بطاقة بنكية، 1: غير محدد.
+Choose <b>Receive</b>: the customer is paying you.,اختر <b>تسلم</b>: العميل يدفع لك.
+Choose <b>Customer</b>.,اختر <b>العميل</b>.
+Pick the customer who paid the advance.,اختر العميل الذي دفع الدفعة المقدمة.
+"Tick this box: when you submit, the ZATCA prepayment invoice XML is created and attached here.",فعّل هذا الخيار: عند التسجيل يُنشأ ملف XML لفاتورة الدفع المسبق ويُرفق هنا.
+Describe what the advance is for. It is written as the invoice line.,اكتب الغرض من الدفعة المقدمة. يظهر كبند في الفاتورة.
+How the customer paid. It fills <b>Account Paid To</b>; the tour goes on once that account is set.,كيف دفع العميل. يعبئ ذلك <b>حساب مدفوع ل</b>، وتستمر الجولة بعد تحديد هذا الحساب.
+"What the customer paid, <b>including VAT</b>.",ما دفعه العميل <b>شاملًا ضريبة القيمة المضافة</b>.
+Pick your VAT template. Its tax row is added below.,اختر قالب ضريبة القيمة المضافة، وسيُضاف صف الضريبة بالأسفل.
+VAT Row,صف الضريبة
+"Click the row to open it, then set <b>Type</b>: On Paid Amount, <b>Add Or Deduct</b>: Add, and tick <b>Considered In Paid Amount</b>. For 10,000 at 15%, the VAT becomes 1,304.35.","اضغط على الصف لفتحه، ثم اضبط <b>النوع</b>: On Paid Amount، و<b>إضافة أو خَصْم</b>: إضافة، وفعّل <b>Considered In Paid Amount</b>. لمبلغ 10,000 بنسبة 15% تصبح الضريبة 1,304.35."
+Invoice Time,وقت الفاتورة

@@ -7,8 +7,8 @@ app_license = 'AGPL-3.0'
 required_apps = ['erpnext']
 
 doctype_js = {
-    'Payment Entry': 'public/js/payment_entry.js',
-    'Sales Order': 'public/js/sales_order.js',
+    'Payment Entry': ['public/js/prepayment_guide.js', 'public/js/payment_entry.js'],
+    'Sales Order': ['public/js/prepayment_guide.js', 'public/js/sales_order.js'],
 }
 
 after_install = 'ksa_prepayment.install.after_install'

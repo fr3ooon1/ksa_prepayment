@@ -78,13 +78,13 @@
    "fieldname": "posting_date",
    "fieldtype": "Date",
    "in_list_view": 1,
-   "label": "Issue Date",
+   "label": "Invoice Date",
    "read_only": 1
   },
   {
    "fieldname": "issue_time",
    "fieldtype": "Data",
-   "label": "Issue Time",
+   "label": "Invoice Time",
    "read_only": 1
   },
   {
@@ -211,7 +211,7 @@
  "in_create": 1,
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-19 12:00:00.000000",
+ "modified": "2026-12-19 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "KSA Prepayment",
  "name": "Prepayment Invoice XML",

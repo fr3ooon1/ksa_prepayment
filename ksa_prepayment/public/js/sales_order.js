@@ -1,6 +1,16 @@
+frappe.provide("ksa_prepayment");
+
 frappe.ui.form.on("Sales Order", {
 	refresh(frm) {
 		const doc = frm.doc;
+		if (doc.docstatus < 2) {
+			frm.add_custom_button(
+				__("Prepayment Guide"),
+				() => ksa_prepayment.guide.show_for_sales_order(frm),
+				__("Help")
+			);
+		}
+
 		if (doc.docstatus !== 1 || ["Closed", "On Hold", "Completed"].includes(doc.status)) {
 			return;
 		}
@@ -12,22 +22,24 @@ frappe.ui.form.on("Sales Order", {
 
 		frm.add_custom_button(
 			__("Prepayment Invoice"),
-			async () => {
-				// advance_paid leaves out the VAT included in earlier prepayments; the server adds it back
-				const { message } = await frappe.call({
-					method: "ksa_prepayment.prepayment.sales_order.get_prepayment_defaults",
-					args: { sales_order: frm.doc.name },
-				});
-				if (message.amount_to_collect <= 0) {
-					frappe.msgprint(__("Nothing is left to collect on this Sales Order."));
-					return;
-				}
-				make_prepayment_dialog(frm, message.amount_to_collect);
-			},
+			() => ksa_prepayment.open_prepayment_dialog(frm),
 			__("Create")
 		);
 	},
 });
+
+ksa_prepayment.open_prepayment_dialog = async (frm) => {
+	// advance_paid leaves out the VAT included in earlier prepayments; the server adds it back
+	const { message } = await frappe.call({
+		method: "ksa_prepayment.prepayment.sales_order.get_prepayment_defaults",
+		args: { sales_order: frm.doc.name },
+	});
+	if (message.amount_to_collect <= 0) {
+		frappe.msgprint(__("Nothing is left to collect on this Sales Order."));
+		return;
+	}
+	make_prepayment_dialog(frm, message.amount_to_collect);
+};
 
 function make_prepayment_dialog(frm, to_collect) {
 	const dialog = new frappe.ui.Dialog({

@@ -56,6 +56,19 @@ and 750 goes to the VAT account. "Left to collect" adds that VAT back, so it sho
 ERPNext does not reverse VAT paid on advances when the final Sales Invoice is made (it only does so for purchase
 taxes); that invoice is outside this app.
 
+## User guide (in the app)
+
+- **Payment Entry > Help > Prepayment Guide**: who sets up what, the steps, the tax row, what happens on submit, and
+  what to do about each error message. On a draft, **Show Me On The Form** starts a guided tour that highlights each
+  field in turn and won't move on until it is filled in correctly, ending on Save.
+- **Sales Order > Help > Prepayment Guide**: the same for prepayments collected on an order, with a **Create
+  Prepayment Invoice** button that opens the dialog directly.
+
+The tour is the *Form Tour* "Prepayment Invoice", recreated from `prepayment/tour.py` on every migrate (so edits made
+in the Form Tour form are overwritten). Its steps and the guide text are translated with the rest of the app in
+`translations/ar.csv`: the first column must match the English string exactly, so update that file whenever an
+English string changes.
+
 ## Tax setup on the Payment Entry
 
 The paid amount of a prepayment is the amount **including VAT**. Pick the Sales Taxes and Charges Template, then use

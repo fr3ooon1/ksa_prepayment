@@ -1,6 +1,15 @@
 frappe.ui.form.on("Payment Entry", {
 	async refresh(frm) {
-		if (frm.doc.docstatus !== 1 || !frm.doc.ksa_pp_prepayment_invoice) {
+		const is_prepayment = frm.doc.ksa_pp_prepayment_invoice;
+		if ((frm.doc.docstatus === 0 && frm.doc.payment_type === "Receive") || is_prepayment) {
+			frm.add_custom_button(
+				__("Prepayment Guide"),
+				() => ksa_prepayment.guide.show_for_payment_entry(frm),
+				__("Help")
+			);
+		}
+
+		if (frm.doc.docstatus !== 1 || !is_prepayment) {
 			return;
 		}
 

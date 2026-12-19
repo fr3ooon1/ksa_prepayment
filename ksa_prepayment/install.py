@@ -158,7 +158,16 @@ def make_custom_fields():
 
 def after_install():
     make_custom_fields()
+    sync_form_tour()
 
 
 def after_migrate():
     make_custom_fields()
+    sync_form_tour()
+
+
+def sync_form_tour():
+    # After the custom fields: the tour points at them
+    from ksa_prepayment.prepayment.tour import sync_form_tour as sync
+
+    sync()
