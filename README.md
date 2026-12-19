@@ -1,9 +1,5 @@
 # KSA Prepayment
 
-Generates the ZATCA prepayment invoice XML (invoice type **386**) for an ERPNext Payment Entry, the way
-[ksa_compliance](https://github.com/dynamicfrappe/ksa_compliance) does, **without signing it or sending it to
-Fatoora**. The XML is attached to the Payment Entry and kept in a *Prepayment Invoice XML* record.
-
 It is a standalone app: it needs ERPNext, not ksa_compliance. All the fields it adds start with `ksa_pp_`, so it can
 be installed next to ksa_compliance without triggering it.
 
