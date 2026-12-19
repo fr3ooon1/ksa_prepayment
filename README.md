@@ -43,6 +43,19 @@ hands to the ZATCA CLI for signing, it can be signed with that CLI later if need
 6. Optional: **Mode of Payment** > *ZATCA Payment Means Code* (10 cash, 30 credit transfer, 42 bank account,
    48 bank card).
 
+## From a Sales Order
+
+On a submitted Sales Order, **Create > Prepayment Invoice** asks for the amount (VAT included; it defaults to what
+is left to collect), the VAT template (defaults to the order's), the mode of payment and the description. It opens a
+draft Payment Entry against the order with everything set; review it and submit to generate the XML.
+
+The tax row it creates is always *On Paid Amount, Add, Considered In Paid Amount*. ERPNext then credits the order
+with the paid amount minus its VAT: a 5,750 prepayment on an order at 15% shows 5,000 in the order's Advance Paid,
+and 750 goes to the VAT account. "Left to collect" adds that VAT back, so it shows what the customer still owes.
+
+ERPNext does not reverse VAT paid on advances when the final Sales Invoice is made (it only does so for purchase
+taxes); that invoice is outside this app.
+
 ## Tax setup on the Payment Entry
 
 The paid amount of a prepayment is the amount **including VAT**. Pick the Sales Taxes and Charges Template, then use

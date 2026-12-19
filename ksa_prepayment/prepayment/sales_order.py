@@ -12,9 +12,39 @@ from ksa_prepayment.prepayment.tax_category import get_template_tax
 
 
 def get_amount_to_collect(so) -> float:
-    """What is left to collect on the order, VAT included, in the order's currency."""
+    """What is left to collect on the order, VAT included, in the order's currency.
+
+    The order's advance_paid is not enough: when the VAT is included in the paid amount, ERPNext credits the order
+    with the paid amount minus that VAT (10,000 paid at 15% shows as 8,695.65). Each allocation is grossed up by the
+    share of VAT its Payment Entry carried.
+    """
     total = so.grand_total if so.disable_rounded_total else (so.rounded_total or so.grand_total)
-    return flt(total - flt(so.advance_paid), so.precision('grand_total'))
+    rows = frappe.db.sql(
+        """
+        select ref.allocated_amount, pe.base_paid_amount,
+            (select coalesce(sum(tax.base_tax_amount), 0) from `tabAdvance Taxes and Charges` tax
+             where tax.parent = pe.name and tax.parenttype = 'Payment Entry'
+                and tax.included_in_paid_amount = 1 and tax.add_deduct_tax = 'Add') as included_vat
+        from `tabPayment Entry Reference` ref
+        join `tabPayment Entry` pe on pe.name = ref.parent
+        where ref.reference_doctype = 'Sales Order' and ref.reference_name = %s and pe.docstatus = 1
+        """,
+        so.name,
+        as_dict=True,
+    )
+    collected = 0.0
+    for row in rows:
+        party_amount = flt(row.base_paid_amount) - flt(row.included_vat)
+        ratio = flt(row.base_paid_amount) / party_amount if party_amount > 0 else 1
+        collected += flt(row.allocated_amount) * ratio
+    return flt(total - collected, so.precision('grand_total'))
+
+
+@frappe.whitelist()
+def get_prepayment_defaults(sales_order: str) -> dict:
+    so = frappe.get_doc('Sales Order', sales_order)
+    so.check_permission('read')
+    return {'amount_to_collect': get_amount_to_collect(so)}
 
 
 @frappe.whitelist()

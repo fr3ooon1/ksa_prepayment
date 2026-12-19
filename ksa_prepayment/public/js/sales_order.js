@@ -12,7 +12,18 @@ frappe.ui.form.on("Sales Order", {
 
 		frm.add_custom_button(
 			__("Prepayment Invoice"),
-			() => make_prepayment_dialog(frm, to_collect),
+			async () => {
+				// advance_paid leaves out the VAT included in earlier prepayments; the server adds it back
+				const { message } = await frappe.call({
+					method: "ksa_prepayment.prepayment.sales_order.get_prepayment_defaults",
+					args: { sales_order: frm.doc.name },
+				});
+				if (message.amount_to_collect <= 0) {
+					frappe.msgprint(__("Nothing is left to collect on this Sales Order."));
+					return;
+				}
+				make_prepayment_dialog(frm, message.amount_to_collect);
+			},
 			__("Create")
 		);
 	},
