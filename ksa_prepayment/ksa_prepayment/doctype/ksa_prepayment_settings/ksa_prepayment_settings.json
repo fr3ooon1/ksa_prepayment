@@ -1,0 +1,215 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:company",
+ "creation": "2026-12-19 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "enabled",
+  "column_break_general",
+  "invoice_mode",
+  "block_cancellation",
+  "seller_section",
+  "seller_name",
+  "vat_registration_number",
+  "column_break_seller",
+  "seller_id_type",
+  "seller_id",
+  "address_section",
+  "street",
+  "additional_street",
+  "building_number",
+  "district",
+  "column_break_address",
+  "city",
+  "postal_code",
+  "province",
+  "country_code"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "column_break_general",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Let the system decide (both)",
+   "description": "Let the system decide: standard (B2B) when the customer has a VAT number in Tax ID or a ZATCA Buyer ID, simplified (B2C) otherwise.",
+   "fieldname": "invoice_mode",
+   "fieldtype": "Select",
+   "label": "Invoice Mode",
+   "options": "Let the system decide (both)\nSimplified Tax Invoices\nStandard Tax Invoices",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "description": "Once its XML is issued, a prepayment Payment Entry can't be cancelled, as in ksa_compliance.",
+   "fieldname": "block_cancellation",
+   "fieldtype": "Check",
+   "label": "Block Cancelling Prepayment Invoices"
+  },
+  {
+   "fieldname": "seller_section",
+   "fieldtype": "Section Break",
+   "label": "Seller"
+  },
+  {
+   "description": "Legal name, as registered for VAT.",
+   "fieldname": "seller_name",
+   "fieldtype": "Data",
+   "label": "Seller Name",
+   "reqd": 1
+  },
+  {
+   "description": "15 digits, starting and ending with 3.",
+   "fetch_from": "company.tax_id",
+   "fetch_if_empty": 1,
+   "fieldname": "vat_registration_number",
+   "fieldtype": "Data",
+   "label": "VAT Registration Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_seller",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "CRN",
+   "description": "CRN: Commercial Registration, MOM: MOMRAH license, MLS: MHRSD license, 700: 700 number, SAG: MISA license, OTH: Other.",
+   "fieldname": "seller_id_type",
+   "fieldtype": "Select",
+   "label": "Seller ID Type",
+   "options": "CRN\nMOM\nMLS\n700\nSAG\nOTH",
+   "reqd": 1
+  },
+  {
+   "description": "Letters and digits only.",
+   "fieldname": "seller_id",
+   "fieldtype": "Data",
+   "label": "Seller ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "address_section",
+   "fieldtype": "Section Break",
+   "label": "Seller Address"
+  },
+  {
+   "fieldname": "street",
+   "fieldtype": "Data",
+   "label": "Street",
+   "reqd": 1
+  },
+  {
+   "fieldname": "additional_street",
+   "fieldtype": "Data",
+   "label": "Additional Street"
+  },
+  {
+   "description": "4 digits.",
+   "fieldname": "building_number",
+   "fieldtype": "Data",
+   "label": "Building Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "district",
+   "fieldtype": "Data",
+   "label": "District",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_address",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City",
+   "reqd": 1
+  },
+  {
+   "description": "5 digits.",
+   "fieldname": "postal_code",
+   "fieldtype": "Data",
+   "label": "Postal Code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "province",
+   "fieldtype": "Data",
+   "label": "Province / State"
+  },
+  {
+   "default": "SA",
+   "fieldname": "country_code",
+   "fieldtype": "Data",
+   "label": "Country Code",
+   "length": 2,
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [
+  {
+   "link_doctype": "Prepayment Invoice XML",
+   "link_fieldname": "settings"
+  }
+ ],
+ "modified": "2026-12-19 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "KSA Prepayment",
+ "name": "KSA Prepayment Settings",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

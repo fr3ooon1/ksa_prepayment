@@ -1,0 +1,31 @@
+[project]
+name = "ksa_prepayment"
+authors = [
+    { name = "dynamic business solutions" }
+]
+description = "ZATCA prepayment invoice XML (type 386) for ERPNext Payment Entries, without Fatoora submission"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "AGPL-3.0" }
+dynamic = ["version"]
+dependencies = [
+    # "frappe~=15.0.0" # Installed and managed by bench.
+    # lxml and jinja2 are already installed with frappe.
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<16.0.0"
+erpnext = ">=15.0.0,<16.0.0"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+typing-modules = ['frappe.types.DF']
+
+[tool.ruff.format]
+quote-style = 'single'

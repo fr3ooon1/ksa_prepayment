@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+         xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+         xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2">
+    <cbc:ProfileID>reporting:1.0</cbc:ProfileID>
+    <cbc:ID>{{ invoice.id }}</cbc:ID>
+    <cbc:UUID>{{ invoice.uuid }}</cbc:UUID>
+    <cbc:IssueDate>{{ invoice.issue_date }}</cbc:IssueDate>
+    <cbc:IssueTime>{{ invoice.issue_time }}</cbc:IssueTime>
+    <cbc:InvoiceTypeCode name="{{ invoice.transaction_code }}">{{ invoice.type_code }}</cbc:InvoiceTypeCode>
+    <cbc:DocumentCurrencyCode>{{ amounts.currency }}</cbc:DocumentCurrencyCode>
+    <cbc:TaxCurrencyCode>SAR</cbc:TaxCurrencyCode>
+    <cac:AdditionalDocumentReference>
+        <cbc:ID>ICV</cbc:ID>
+        <cbc:UUID>{{ invoice.counter }}</cbc:UUID>
+    </cac:AdditionalDocumentReference>
+    <cac:AdditionalDocumentReference>
+        <cbc:ID>PIH</cbc:ID>
+        <cac:Attachment>
+            <cbc:EmbeddedDocumentBinaryObject mimeCode="text/plain">{{ invoice.previous_hash }}</cbc:EmbeddedDocumentBinaryObject>
+        </cac:Attachment>
+    </cac:AdditionalDocumentReference>
+    <cac:AccountingSupplierParty>
+        <cac:Party>
+            {% if seller.id_type and seller.id_value %}
+            <cac:PartyIdentification>
+                <cbc:ID schemeID="{{ seller.id_type }}">{{ seller.id_value }}</cbc:ID>
+            </cac:PartyIdentification>
+            {% endif %}
+            <cac:PostalAddress>
+                <cbc:StreetName>{{ seller.street }}</cbc:StreetName>
+                {% if seller.additional_street %}
+                <cbc:AdditionalStreetName>{{ seller.additional_street }}</cbc:AdditionalStreetName>
+                {% endif %}
+                <cbc:BuildingNumber>{{ seller.building_number }}</cbc:BuildingNumber>
+                <cbc:CitySubdivisionName>{{ seller.district }}</cbc:CitySubdivisionName>
+                <cbc:CityName>{{ seller.city }}</cbc:CityName>
+                <cbc:PostalZone>{{ seller.postal_code }}</cbc:PostalZone>
+                {% if seller.province %}
+                <cbc:CountrySubentity>{{ seller.province }}</cbc:CountrySubentity>
+                {% endif %}
+                <cac:Country>
+                    <cbc:IdentificationCode>{{ seller.country_code }}</cbc:IdentificationCode>
+                </cac:Country>
+            </cac:PostalAddress>
+            <cac:PartyTaxScheme>
+                <cbc:CompanyID>{{ seller.vat_number }}</cbc:CompanyID>
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:PartyTaxScheme>
+            <cac:PartyLegalEntity>
+                <cbc:RegistrationName>{{ seller.name }}</cbc:RegistrationName>
+            </cac:PartyLegalEntity>
+        </cac:Party>
+    </cac:AccountingSupplierParty>
+    <cac:AccountingCustomerParty>
+        <cac:Party>
+            {% if buyer.id_type and buyer.id_value %}
+            <cac:PartyIdentification>
+                <cbc:ID schemeID="{{ buyer.id_type }}">{{ buyer.id_value }}</cbc:ID>
+            </cac:PartyIdentification>
+            {% endif %}
+            {% if buyer.has_address %}
+            <cac:PostalAddress>
+                {% if buyer.street %}
+                <cbc:StreetName>{{ buyer.street }}</cbc:StreetName>
+                {% endif %}
+                {% if buyer.additional_street %}
+                <cbc:AdditionalStreetName>{{ buyer.additional_street }}</cbc:AdditionalStreetName>
+                {% endif %}
+                {% if buyer.building_number %}
+                <cbc:BuildingNumber>{{ buyer.building_number }}</cbc:BuildingNumber>
+                {% endif %}
+                {% if buyer.district %}
+                <cbc:CitySubdivisionName>{{ buyer.district }}</cbc:CitySubdivisionName>
+                {% endif %}
+                {% if buyer.city %}
+                <cbc:CityName>{{ buyer.city }}</cbc:CityName>
+                {% endif %}
+                {% if buyer.postal_code %}
+                <cbc:PostalZone>{{ buyer.postal_code }}</cbc:PostalZone>
+                {% endif %}
+                {% if buyer.province %}
+                <cbc:CountrySubentity>{{ buyer.province }}</cbc:CountrySubentity>
+                {% endif %}
+                {% if buyer.country_code %}
+                <cac:Country>
+                    <cbc:IdentificationCode>{{ buyer.country_code }}</cbc:IdentificationCode>
+                </cac:Country>
+                {% endif %}
+            </cac:PostalAddress>
+            {% endif %}
+            {% if buyer.vat_number %}
+            <cac:PartyTaxScheme>
+                <cbc:CompanyID>{{ buyer.vat_number }}</cbc:CompanyID>
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:PartyTaxScheme>
+            {% endif %}
+            <cac:PartyLegalEntity>
+                <cbc:RegistrationName>{{ buyer.name }}</cbc:RegistrationName>
+            </cac:PartyLegalEntity>
+        </cac:Party>
+    </cac:AccountingCustomerParty>
+    {% if invoice.payment_means_code %}
+    <cac:PaymentMeans>
+        <cbc:PaymentMeansCode>{{ invoice.payment_means_code }}</cbc:PaymentMeansCode>
+    </cac:PaymentMeans>
+    {% endif %}
+    <cac:TaxTotal>
+        <cbc:TaxAmount currencyID="SAR">{{ amounts.vat_in_tax_currency | amount }}</cbc:TaxAmount>
+    </cac:TaxTotal>
+    <cac:TaxTotal>
+        <cbc:TaxAmount currencyID="{{ amounts.currency }}">{{ amounts.vat | amount }}</cbc:TaxAmount>
+        <cac:TaxSubtotal>
+            <cbc:TaxableAmount currencyID="{{ amounts.currency }}">{{ amounts.taxable | amount }}</cbc:TaxableAmount>
+            <cbc:TaxAmount currencyID="{{ amounts.currency }}">{{ amounts.vat | amount }}</cbc:TaxAmount>
+            <cac:TaxCategory>
+                <cbc:ID>{{ tax.code }}</cbc:ID>
+                <cbc:Percent>{{ amounts.rate | amount }}</cbc:Percent>
+                {% if tax.reason_code %}
+                <cbc:TaxExemptionReasonCode>{{ tax.reason_code }}</cbc:TaxExemptionReasonCode>
+                {% endif %}
+                {% if tax.reason %}
+                <cbc:TaxExemptionReason>{{ tax.reason }}</cbc:TaxExemptionReason>
+                {% endif %}
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:TaxCategory>
+        </cac:TaxSubtotal>
+    </cac:TaxTotal>
+    <cac:LegalMonetaryTotal>
+        <cbc:LineExtensionAmount currencyID="{{ amounts.currency }}">{{ amounts.taxable | amount }}</cbc:LineExtensionAmount>
+        <cbc:TaxExclusiveAmount currencyID="{{ amounts.currency }}">{{ amounts.taxable | amount }}</cbc:TaxExclusiveAmount>
+        <cbc:TaxInclusiveAmount currencyID="{{ amounts.currency }}">{{ amounts.total | amount }}</cbc:TaxInclusiveAmount>
+        <cbc:AllowanceTotalAmount currencyID="{{ amounts.currency }}">0.00</cbc:AllowanceTotalAmount>
+        <cbc:PayableAmount currencyID="{{ amounts.currency }}">{{ amounts.total | amount }}</cbc:PayableAmount>
+    </cac:LegalMonetaryTotal>
+    <cac:InvoiceLine>
+        <cbc:ID>1</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="PCE">1.00</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="{{ amounts.currency }}">{{ amounts.taxable | amount }}</cbc:LineExtensionAmount>
+        <cac:TaxTotal>
+            <cbc:TaxAmount currencyID="{{ amounts.currency }}">{{ amounts.vat | amount }}</cbc:TaxAmount>
+            <cbc:RoundingAmount currencyID="{{ amounts.currency }}">{{ amounts.total | amount }}</cbc:RoundingAmount>
+        </cac:TaxTotal>
+        <cac:Item>
+            <cbc:Name>{{ line.name }}</cbc:Name>
+            <cac:ClassifiedTaxCategory>
+                <cbc:ID>{{ tax.code }}</cbc:ID>
+                <cbc:Percent>{{ amounts.rate | amount }}</cbc:Percent>
+                {% if tax.reason_code %}
+                <cbc:TaxExemptionReasonCode>{{ tax.reason_code }}</cbc:TaxExemptionReasonCode>
+                {% endif %}
+                {% if tax.reason %}
+                <cbc:TaxExemptionReason>{{ tax.reason }}</cbc:TaxExemptionReason>
+                {% endif %}
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+            <cbc:PriceAmount currencyID="{{ amounts.currency }}">{{ amounts.taxable | amount }}</cbc:PriceAmount>
+            <cbc:BaseQuantity unitCode="PCE">1.00</cbc:BaseQuantity>
+        </cac:Price>
+    </cac:InvoiceLine>
+</Invoice>
