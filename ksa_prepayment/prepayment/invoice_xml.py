@@ -10,11 +10,20 @@ from lxml import etree
 
 TEMPLATES_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'templates')
 TEMPLATE_NAME = 'prepayment_invoice.xml'
+FINAL_TEMPLATE_NAME = 'final_invoice.xml'
 
 
 def _amount(value) -> str:
     """Two decimals, the format ZATCA expects for amounts; adding 0.0 turns -0.0 into 0.0."""
     return f'{float(value) + 0.0:.2f}'
+
+
+def _quantity(value) -> str:
+    """A quantity with at least two decimals and no trailing zeros past them: 1.00, 2.50, 0.125."""
+    text = f'{float(value) + 0.0:.6f}'.rstrip('0')
+    if len(text.split('.')[1]) < 2:
+        text = f'{float(value) + 0.0:.2f}'
+    return text
 
 
 @lru_cache(maxsize=1)
@@ -30,11 +39,12 @@ def _get_environment() -> Environment:
         keep_trailing_newline=True,
     )
     env.filters['amount'] = _amount
+    env.filters['quantity'] = _quantity
     return env
 
 
-def render_invoice_xml(context: dict) -> str:
-    return _get_environment().get_template(TEMPLATE_NAME).render(context)
+def render_invoice_xml(context: dict, template: str = TEMPLATE_NAME) -> str:
+    return _get_environment().get_template(template).render(context)
 
 
 def invoice_hash(invoice_xml: str) -> str:

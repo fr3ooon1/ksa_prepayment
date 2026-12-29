@@ -8,6 +8,7 @@ from frappe.tests.utils import FrappeTestCase
 from lxml import etree
 
 from ksa_prepayment import INITIAL_PREVIOUS_INVOICE_HASH
+from ksa_prepayment.prepayment.advance_vat import release_amount
 from ksa_prepayment.prepayment.amounts import get_amounts, validate_tax_rows, validate_vat_matches_rate
 from ksa_prepayment.prepayment.builder import Buyer, build_context, get_invoice_type
 from ksa_prepayment.prepayment.invoice_xml import invoice_hash, render_invoice_xml
@@ -189,3 +190,77 @@ class TestXml(FrappeTestCase):
         }
         self.assertEqual(refs['ICV'].find('cbc:UUID', NS).text, '7')
         self.assertEqual(refs['PIH'].find('cac:Attachment/cbc:EmbeddedDocumentBinaryObject', NS).text, 'abc=')
+
+
+class TestVatRelease(FrappeTestCase):
+    def test_one_invoice_takes_all(self):
+        self.assertEqual(release_amount(vat=130.43, paid=1000, invoiced=1000, released=0), 130.43)
+
+    def test_partial_invoices_add_up_exactly(self):
+        vat, paid, released = 130.43, 1000, 0.0
+        steps = []
+        for invoiced in (333.33, 666.66, 1000):
+            amount = release_amount(vat=vat, paid=paid, invoiced=invoiced, released=released)
+            steps.append(amount)
+            released = round(released + amount, 2)
+        self.assertEqual(steps, [43.48, 43.47, 43.48])
+        self.assertEqual(released, 130.43)
+
+    def test_never_more_than_left(self):
+        self.assertEqual(release_amount(vat=130.43, paid=1000, invoiced=1000, released=130.43), 0)
+        self.assertEqual(release_amount(vat=130.43, paid=1000, invoiced=0, released=0), 0)
+
+
+class TestFinalInvoiceXml(FrappeTestCase):
+    def render_final(self):
+        from ksa_prepayment.prepayment.invoice_xml import FINAL_TEMPLATE_NAME
+
+        standard = map_zatca_category('Standard rate')
+        context = {
+            'invoice': {
+                'id': 'ACC-SINV-2026-00001', 'uuid': '8e6d6a1c-0000-4000-8000-000000000002',
+                'issue_date': '2026-12-29', 'issue_time': '10:05:07', 'type_code': '388',
+                'transaction_code': '0100000', 'counter': 2, 'previous_hash': 'abc=', 'order_reference': None,
+                'supply_date': '2026-12-29', 'payment_means_code': None,
+            },
+            'seller': {'name': 'Seller', 'vat_number': '399999999900003', 'id_type': 'CRN', 'id_value': '1010010000',
+                       'street': 'King Fahd Road', 'additional_street': None, 'building_number': '1234',
+                       'district': 'Al Olaya', 'city': 'Riyadh', 'postal_code': '12345', 'province': None,
+                       'country_code': 'SA'},
+            'buyer': {'name': 'Buyer & Co', 'vat_number': '300000000000003', 'id_type': None, 'id_value': None,
+                      'has_address': False},
+            'tax': {'code': standard.code, 'reason_code': None, 'reason': None},
+            'totals': {'currency': 'SAR', 'rate': 15.0, 'taxable': 5000.0, 'vat': 750.0, 'vat_in_tax_currency': 750.0,
+                       'tax_inclusive': 5750.0, 'prepaid': 1000.0, 'rounding': 0.0, 'payable': 4750.0},
+            'lines': [{'idx': 1, 'qty': 2.5, 'name': 'Chair <oak>', 'net': 5000.0, 'vat': 750.0, 'total': 5750.0}],
+            'prepayments': [{'idx': 2, 'payment_entry': 'ACC-PAY-2026-00001', 'uuid': 'u-1', 'issue_date': '2026-12-19',
+                             'issue_time': '09:05:07', 'name': 'Deposit', 'allocated': 1000.0, 'taxable': 869.57,
+                             'vat': 130.43, 'rate': 15.0,
+                             'tax': {'code': 'S', 'reason_code': None, 'reason': None}}],
+        }
+        return etree.fromstring(render_invoice_xml(context, FINAL_TEMPLATE_NAME).encode())
+
+    def test_prepayment_deducted(self):
+        root = self.render_final()
+        self.assertEqual(text(root, 'cbc:InvoiceTypeCode'), '388')
+        self.assertEqual(text(root, 'cac:Delivery/cbc:ActualDeliveryDate'), '2026-12-29')
+        self.assertEqual(text(root, 'cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount'), '5750.00')
+        self.assertEqual(text(root, 'cac:LegalMonetaryTotal/cbc:PrepaidAmount'), '1000.00')
+        self.assertEqual(text(root, 'cac:LegalMonetaryTotal/cbc:PayableAmount'), '4750.00')
+        self.assertIsNone(root.find('cac:LegalMonetaryTotal/cbc:PayableRoundingAmount', NS))
+        item, prepayment = root.findall('cac:InvoiceLine', NS)
+        self.assertEqual(text(item, 'cbc:InvoicedQuantity'), '2.50')
+        self.assertEqual(text(item, 'cac:Item/cbc:Name'), 'Chair <oak>')
+        # BR-KSA-82: the prepayment line has zero amounts; BR-KSA-74: it references a 386
+        self.assertEqual(text(prepayment, 'cbc:LineExtensionAmount'), '0.00')
+        self.assertEqual(text(prepayment, 'cac:TaxTotal/cbc:TaxAmount'), '0.00')
+        self.assertEqual(text(prepayment, 'cac:Price/cbc:PriceAmount'), '0.00')
+        self.assertEqual(text(prepayment, 'cac:DocumentReference/cbc:ID'), 'ACC-PAY-2026-00001')
+        self.assertEqual(text(prepayment, 'cac:DocumentReference/cbc:DocumentTypeCode'), '386')
+        self.assertEqual(text(prepayment, 'cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount'), '869.57')
+        self.assertEqual(text(prepayment, 'cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount'), '130.43')
+
+    def test_quantity_format(self):
+        from ksa_prepayment.prepayment.invoice_xml import _quantity
+
+        self.assertEqual([_quantity(q) for q in (1, 2.5, 0.125, 3.0)], ['1.00', '2.50', '0.125', '3.00'])

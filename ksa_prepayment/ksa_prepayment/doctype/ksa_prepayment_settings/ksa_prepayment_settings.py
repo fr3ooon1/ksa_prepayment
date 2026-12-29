@@ -19,6 +19,7 @@ class KSAPrepaymentSettings(Document):
         from frappe.types import DF
 
         additional_street: DF.Data | None
+        advance_vat_account: DF.Link
         block_cancellation: DF.Check
         building_number: DF.Data
         city: DF.Data
@@ -67,3 +68,20 @@ class KSAPrepaymentSettings(Document):
             messages.append(_('Country Code must be a 2 letter ISO code, such as SA.'))
         if messages:
             frappe.throw('<br>'.join(messages), title=_('Invalid Seller Details'))
+
+        self.validate_advance_vat_account()
+
+    def validate_advance_vat_account(self):
+        if not self.advance_vat_account:
+            return
+        company, is_group, currency = frappe.db.get_value(
+            'Account', self.advance_vat_account, ['company', 'is_group', 'account_currency']
+        )
+        company_currency = frappe.get_cached_value('Company', self.company, 'default_currency')
+        if company != self.company or is_group or currency != company_currency:
+            frappe.throw(
+                _('VAT on Advances Account must be a ledger (not group) account of company {0}, in {1}.').format(
+                    frappe.bold(self.company), company_currency
+                ),
+                title=_('Invalid VAT on Advances Account'),
+            )

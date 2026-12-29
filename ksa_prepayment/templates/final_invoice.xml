@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+         xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+         xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2">
+    <cbc:ProfileID>reporting:1.0</cbc:ProfileID>
+    <cbc:ID>{{ invoice.id }}</cbc:ID>
+    <cbc:UUID>{{ invoice.uuid }}</cbc:UUID>
+    <cbc:IssueDate>{{ invoice.issue_date }}</cbc:IssueDate>
+    <cbc:IssueTime>{{ invoice.issue_time }}</cbc:IssueTime>
+    <cbc:InvoiceTypeCode name="{{ invoice.transaction_code }}">{{ invoice.type_code }}</cbc:InvoiceTypeCode>
+    <cbc:DocumentCurrencyCode>{{ totals.currency }}</cbc:DocumentCurrencyCode>
+    <cbc:TaxCurrencyCode>SAR</cbc:TaxCurrencyCode>
+    {% if invoice.order_reference %}
+    <cac:OrderReference>
+        <cbc:ID>{{ invoice.order_reference }}</cbc:ID>
+    </cac:OrderReference>
+    {% endif %}
+    <cac:AdditionalDocumentReference>
+        <cbc:ID>ICV</cbc:ID>
+        <cbc:UUID>{{ invoice.counter }}</cbc:UUID>
+    </cac:AdditionalDocumentReference>
+    <cac:AdditionalDocumentReference>
+        <cbc:ID>PIH</cbc:ID>
+        <cac:Attachment>
+            <cbc:EmbeddedDocumentBinaryObject mimeCode="text/plain">{{ invoice.previous_hash }}</cbc:EmbeddedDocumentBinaryObject>
+        </cac:Attachment>
+    </cac:AdditionalDocumentReference>
+    {% include "_parties.xml" %}
+    {% if invoice.supply_date %}
+    <cac:Delivery>
+        <cbc:ActualDeliveryDate>{{ invoice.supply_date }}</cbc:ActualDeliveryDate>
+    </cac:Delivery>
+    {% endif %}
+    {% if invoice.payment_means_code %}
+    <cac:PaymentMeans>
+        <cbc:PaymentMeansCode>{{ invoice.payment_means_code }}</cbc:PaymentMeansCode>
+    </cac:PaymentMeans>
+    {% endif %}
+    <cac:TaxTotal>
+        <cbc:TaxAmount currencyID="SAR">{{ totals.vat_in_tax_currency | amount }}</cbc:TaxAmount>
+    </cac:TaxTotal>
+    <cac:TaxTotal>
+        <cbc:TaxAmount currencyID="{{ totals.currency }}">{{ totals.vat | amount }}</cbc:TaxAmount>
+        <cac:TaxSubtotal>
+            <cbc:TaxableAmount currencyID="{{ totals.currency }}">{{ totals.taxable | amount }}</cbc:TaxableAmount>
+            <cbc:TaxAmount currencyID="{{ totals.currency }}">{{ totals.vat | amount }}</cbc:TaxAmount>
+            <cac:TaxCategory>
+                <cbc:ID>{{ tax.code }}</cbc:ID>
+                <cbc:Percent>{{ totals.rate | amount }}</cbc:Percent>
+                {% if tax.reason_code %}
+                <cbc:TaxExemptionReasonCode>{{ tax.reason_code }}</cbc:TaxExemptionReasonCode>
+                {% endif %}
+                {% if tax.reason %}
+                <cbc:TaxExemptionReason>{{ tax.reason }}</cbc:TaxExemptionReason>
+                {% endif %}
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:TaxCategory>
+        </cac:TaxSubtotal>
+    </cac:TaxTotal>
+    <cac:LegalMonetaryTotal>
+        <cbc:LineExtensionAmount currencyID="{{ totals.currency }}">{{ totals.taxable | amount }}</cbc:LineExtensionAmount>
+        <cbc:TaxExclusiveAmount currencyID="{{ totals.currency }}">{{ totals.taxable | amount }}</cbc:TaxExclusiveAmount>
+        <cbc:TaxInclusiveAmount currencyID="{{ totals.currency }}">{{ totals.tax_inclusive | amount }}</cbc:TaxInclusiveAmount>
+        <cbc:AllowanceTotalAmount currencyID="{{ totals.currency }}">0.00</cbc:AllowanceTotalAmount>
+        <cbc:PrepaidAmount currencyID="{{ totals.currency }}">{{ totals.prepaid | amount }}</cbc:PrepaidAmount>
+        {% if totals.rounding %}
+        <cbc:PayableRoundingAmount currencyID="{{ totals.currency }}">{{ totals.rounding | amount }}</cbc:PayableRoundingAmount>
+        {% endif %}
+        <cbc:PayableAmount currencyID="{{ totals.currency }}">{{ totals.payable | amount }}</cbc:PayableAmount>
+    </cac:LegalMonetaryTotal>
+    {% for line in lines %}
+    <cac:InvoiceLine>
+        <cbc:ID>{{ line.idx }}</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="PCE">{{ line.qty | quantity }}</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="{{ totals.currency }}">{{ line.net | amount }}</cbc:LineExtensionAmount>
+        <cac:TaxTotal>
+            <cbc:TaxAmount currencyID="{{ totals.currency }}">{{ line.vat | amount }}</cbc:TaxAmount>
+            <cbc:RoundingAmount currencyID="{{ totals.currency }}">{{ line.total | amount }}</cbc:RoundingAmount>
+        </cac:TaxTotal>
+        <cac:Item>
+            <cbc:Name>{{ line.name }}</cbc:Name>
+            <cac:ClassifiedTaxCategory>
+                <cbc:ID>{{ tax.code }}</cbc:ID>
+                <cbc:Percent>{{ totals.rate | amount }}</cbc:Percent>
+                {% if tax.reason_code %}
+                <cbc:TaxExemptionReasonCode>{{ tax.reason_code }}</cbc:TaxExemptionReasonCode>
+                {% endif %}
+                {% if tax.reason %}
+                <cbc:TaxExemptionReason>{{ tax.reason }}</cbc:TaxExemptionReason>
+                {% endif %}
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+            <cbc:PriceAmount currencyID="{{ totals.currency }}">{{ line.net | amount }}</cbc:PriceAmount>
+            <cbc:BaseQuantity unitCode="PCE">{{ line.qty | quantity }}</cbc:BaseQuantity>
+        </cac:Price>
+    </cac:InvoiceLine>
+    {% endfor %}
+    {% for prepayment in prepayments %}
+    <cac:InvoiceLine>
+        <cbc:ID>{{ prepayment.idx }}</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="PCE">0.00</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="{{ totals.currency }}">0.00</cbc:LineExtensionAmount>
+        <cac:DocumentReference>
+            <cbc:ID>{{ prepayment.payment_entry }}</cbc:ID>
+            <cbc:UUID>{{ prepayment.uuid }}</cbc:UUID>
+            <cbc:IssueDate>{{ prepayment.issue_date }}</cbc:IssueDate>
+            <cbc:IssueTime>{{ prepayment.issue_time }}</cbc:IssueTime>
+            <cbc:DocumentTypeCode>386</cbc:DocumentTypeCode>
+        </cac:DocumentReference>
+        <cac:TaxTotal>
+            <cbc:TaxAmount currencyID="{{ totals.currency }}">0.00</cbc:TaxAmount>
+            <cbc:RoundingAmount currencyID="{{ totals.currency }}">0.00</cbc:RoundingAmount>
+            <cac:TaxSubtotal>
+                <cbc:TaxableAmount currencyID="{{ totals.currency }}">{{ prepayment.taxable | amount }}</cbc:TaxableAmount>
+                <cbc:TaxAmount currencyID="{{ totals.currency }}">{{ prepayment.vat | amount }}</cbc:TaxAmount>
+                <cac:TaxCategory>
+                    <cbc:ID>{{ prepayment.tax.code }}</cbc:ID>
+                    <cbc:Percent>{{ prepayment.rate | amount }}</cbc:Percent>
+                    {% if prepayment.tax.reason_code %}
+                    <cbc:TaxExemptionReasonCode>{{ prepayment.tax.reason_code }}</cbc:TaxExemptionReasonCode>
+                    {% endif %}
+                    {% if prepayment.tax.reason %}
+                    <cbc:TaxExemptionReason>{{ prepayment.tax.reason }}</cbc:TaxExemptionReason>
+                    {% endif %}
+                    <cac:TaxScheme>
+                        <cbc:ID>VAT</cbc:ID>
+                    </cac:TaxScheme>
+                </cac:TaxCategory>
+            </cac:TaxSubtotal>
+        </cac:TaxTotal>
+        <cac:Item>
+            <cbc:Name>{{ prepayment.name }}</cbc:Name>
+            <cac:ClassifiedTaxCategory>
+                <cbc:ID>{{ prepayment.tax.code }}</cbc:ID>
+                <cbc:Percent>{{ prepayment.rate | amount }}</cbc:Percent>
+                {% if prepayment.tax.reason_code %}
+                <cbc:TaxExemptionReasonCode>{{ prepayment.tax.reason_code }}</cbc:TaxExemptionReasonCode>
+                {% endif %}
+                {% if prepayment.tax.reason %}
+                <cbc:TaxExemptionReason>{{ prepayment.tax.reason }}</cbc:TaxExemptionReason>
+                {% endif %}
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+            <cbc:PriceAmount currencyID="{{ totals.currency }}">0.00</cbc:PriceAmount>
+        </cac:Price>
+    </cac:InvoiceLine>
+    {% endfor %}
+</Invoice>

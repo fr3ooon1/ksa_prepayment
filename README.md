@@ -28,6 +28,7 @@ hands to the ZATCA CLI for signing, it can be signed with that CLI later if need
    registration (or another seller ID) and national address. *Invoice Mode* works as in ksa_compliance:
    *Let the system decide* issues a standard (B2B) invoice when the customer has a VAT number or a buyer ID, and a
    simplified one otherwise.
+   Set the **VAT on Advances Account** too (see *The advance on the Sales Invoice* below).
 3. **Tax Category**: set *ZATCA Category (Prepayment XML)* on the tax category of your VAT template
    (Standard rate, Zero rated, Exempt or Out of scope, with the exemption reason).
 4. **Sales Taxes and Charges Template**: one row (the VAT) and a Tax Category. Standard rate needs a rate above 0;
@@ -45,12 +46,61 @@ On a submitted Sales Order, **Create > Prepayment Invoice** asks for the amount 
 is left to collect), the VAT template (defaults to the order's), the mode of payment and the description. It opens a
 draft Payment Entry against the order with everything set; review it and submit to generate the XML.
 
-The tax row it creates is always *On Paid Amount, Add, Considered In Paid Amount*. ERPNext then credits the order
-with the paid amount minus its VAT: a 5,750 prepayment on an order at 15% shows 5,000 in the order's Advance Paid,
-and 750 goes to the VAT account. "Left to collect" adds that VAT back, so it shows what the customer still owes.
+The tax row it creates is always *On Paid Amount, Add, Considered In Paid Amount*, and the whole amount, VAT
+included, is allocated to the order: a 5,750 prepayment shows 5,750 in the order's Advance Paid.
 
-ERPNext does not reverse VAT paid on advances when the final Sales Invoice is made (it only does so for purchase
-taxes); that invoice is outside this app.
+## The advance on the Sales Invoice (VAT on Advances)
+
+With the VAT *Considered In Paid Amount*, ERPNext on its own credits the customer with the paid amount minus the VAT
+(1,000 paid at 15%: 869.57), so the final Sales Invoice could only take 869.57 as an advance. The app adds a row
+*VAT on advance (ZATCA prepayment)* to the Payment Entry's **Deductions or Loss**, debiting the VAT to the **VAT on
+Advances Account** of KSA Prepayment Settings, so the customer is credited with the whole amount:
+
+| Payment Entry, 1,000 paid | Debit    | Credit   |
+|---------------------------|----------|----------|
+| Cash                      | 1,000.00 |          |
+| VAT on Advances           | 130.43   |          |
+| Customer                  |          | 1,000.00 |
+| Output VAT                |          | 130.43   |
+
+On the Sales Invoice, **Get Advances Received** brings in the full 1,000. When the invoice is submitted, a Journal
+Entry moves the advance's VAT back (Output VAT Dr, VAT on Advances Cr), for the share of the advance the invoice
+used; partial invoices add up to the advance's VAT exactly. For a 5,750 invoice (750 VAT) using the 1,000 advance,
+the customer owes 4,750, Output VAT ends at 750 in all (130.43 when the advance was received, 619.57 with the
+invoice) and VAT on Advances at 0. Cancelling the invoice cancels its Journal Entry. Each prepayment's *Prepayment
+Invoice XML* record lists the invoices that released its VAT.
+
+Create the account once, for example "VAT on Advances" under Duties and Taxes, and set it in the settings.
+Prepayments submitted before this change credited the customer with the paid amount minus the VAT and are left as
+they are.
+
+## Final invoice XML (prepayment deducted)
+
+Submitting a Sales Invoice that uses one of these prepayments as an advance also generates its final invoice XML
+(type **388**), the way ksa_compliance builds one, unsigned and not sent. It is attached to the invoice (**Final
+Invoice > Download XML**) and kept in a *Final Invoice XML* record. It takes the next ICV and PIH of the same chain
+as the prepayment invoices.
+
+- The items are invoiced in full: each line is its net amount after discounts, VAT is charged on the whole invoice,
+  and a standard invoice carries the posting date as its supply date (BR-KSA-15).
+- Each prepayment used is an extra line with zero amounts that references its prepayment invoice (ID, UUID, issue
+  date and time, type 386) and carries the taxable amount and VAT deducted (KSA-31, KSA-32).
+- Prepaid amount (BT-113) = the prepayments deducted; Payable amount (BT-115) = what ERPNext says the invoice is
+  for (its rounded total when rounding is on) minus the prepaid amount, with any rounding in PayableRoundingAmount.
+- The VAT deducted for a prepayment is the share the VAT on Advances Journal Entry moved back, so the XML and the
+  books agree. Partial invoices add up to the prepayment's VAT exactly.
+
+Example, 5,750 invoice with a 1,000 prepayment: TaxInclusiveAmount 5,750.00, prepayment line 869.57 + 130.43,
+PrepaidAmount 1,000.00, PayableAmount 4,750.00.
+
+Requirements, checked on submit: one VAT category and rate on the invoice (one tax row, *On Net Total*, from a
+template with a ZATCA category), the same category and rate as the prepayments it deducts, and the same currency.
+Invoices that use no prepayment get no XML from this app, and cancelling one that has its XML is blocked like a
+prepayment's.
+
+Tested with the ZATCA CLI (zatca-cli 2.10.0) on standard and simplified invoices, full and partial deductions,
+VAT-inclusive prices with a document discount and a rounded total, and zero-rated invoices: XSD, EN, KSA and PIH
+checks all pass with no warnings.
 
 ## User guide (in the app)
 
@@ -84,7 +134,8 @@ fails ZATCA's checks. This app refuses that setup and says what the VAT should b
 ## Differences from ksa_compliance
 
 - No signing, no QR code, no Fatoora API, no compliance/onboarding, no background sync.
-- Prepayment invoices only: Sales Invoices that deduct a prepayment are not handled.
+- Final invoices only when they deduct one of this app's prepayments, with one VAT category and rate, and without
+  document or line allowances (discounts are in the line net amounts). Credit and debit notes are not handled.
 - No branch configuration: the seller details come from the company's settings.
 - Customer VAT number is read from the standard Tax ID field.
 - The Arabic exemption reasons of VATEX-SA-29 and VATEX-SA-29-7 are the right way round (they are swapped in

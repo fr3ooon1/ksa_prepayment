@@ -175,3 +175,53 @@ Pick your VAT template. Its tax row is added below.,اختر قالب ضريبة
 VAT Row,صف الضريبة
 "Click the row to open it, then set <b>Type</b>: On Paid Amount, <b>Add Or Deduct</b>: Add, and tick <b>Considered In Paid Amount</b>. For 10,000 at 15%, the VAT becomes 1,304.35.","اضغط على الصف لفتحه، ثم اضبط <b>النوع</b>: On Paid Amount، و<b>إضافة أو خَصْم</b>: إضافة، وفعّل <b>Considered In Paid Amount</b>. لمبلغ 10,000 بنسبة 15% تصبح الضريبة 1,304.35."
 Invoice Time,وقت الفاتورة
+<b>VAT on Advances Account</b> is set in KSA Prepayment Settings. It holds the VAT of each prepayment until the Sales Invoice uses the advance.,تم تحديد <b>حساب ضريبة الدفعات المقدمة</b> في إعدادات الدفع المسبق. يحتفظ هذا الحساب بضريبة كل دفعة مقدمة إلى أن تستخدم فاتورة المبيعات الدفعة.
+Credited with the VAT of the prepayment.,يُقيَّد فيه دائنًا مبلغ ضريبة الدفعة المقدمة.
+"Debited with the same VAT, so that the customer is credited with the whole amount paid. Each Sales Invoice that uses the advance moves its share back to the VAT account.",يُقيَّد فيه مدينًا مبلغ الضريبة نفسه، ليُقيَّد للعميل كامل المبلغ المدفوع. وكل فاتورة مبيعات تستخدم الدفعة تعيد حصتها إلى حساب الضريبة.
+"Holds the VAT of each prepayment until a Sales Invoice uses the advance. It lets the customer be credited with the whole amount paid, VAT included, so that the invoice gets all of it with Get Advances Received. Create a ledger account for it, for example ""VAT on Advances"" under Duties and Taxes.","يحتفظ بضريبة كل دفعة مقدمة إلى أن تستخدم فاتورة مبيعات الدفعة. وبه يُقيَّد للعميل كامل المبلغ المدفوع شاملًا الضريبة، فتجلبه الفاتورة كاملًا عبر ""الحصول على السلف المتلقاة"". أنشئ له حسابًا فرعيًا، مثل ""ضريبة الدفعات المقدمة"" تحت الرسوم والضرائب."
+Invalid VAT on Advances Account,حساب ضريبة الدفعات المقدمة غير صالح
+Missing VAT on Advances Account,حساب ضريبة الدفعات المقدمة غير محدد
+"On save, a row <b>VAT on advance (ZATCA prepayment)</b> is added under <b>Deductions or Loss</b>: it lets the customer be credited with the whole paid amount. Leave it as it is.",عند الحفظ يُضاف صف <b>VAT on advance (ZATCA prepayment)</b> في <b>الخصومات أو الخسارة</b>: به يُقيَّد للعميل كامل المبلغ المدفوع. اتركه كما هو.
+"On the Sales Invoice, <b>Get Advances Received</b> brings in the whole prepayment, VAT included (1,000 paid: 1,000). When the invoice is submitted, the VAT already declared on the advance is moved back to the VAT account by a Journal Entry, which is cancelled with the invoice.","في فاتورة المبيعات، يجلب زر <b>الحصول على السلف المتلقاة</b> الدفعة المقدمة كاملة شاملة الضريبة (دُفع 1,000: يُجلب 1,000). وعند تسجيل الفاتورة تُعاد الضريبة المُصرَّح بها على الدفعة إلى حساب الضريبة بقيد يومية، ويُلغى القيد مع إلغاء الفاتورة."
+Please set the VAT on Advances Account in {0} for company {1}.,يرجى تحديد حساب ضريبة الدفعات المقدمة في {0} للشركة {1}.
+Please set the VAT on Advances Account...,يرجى تحديد حساب ضريبة الدفعات المقدمة...
+Prepayment VAT Release,إعادة ضريبة الدفعة المقدمة
+Released By Sales Invoices,أُعيدت بفواتير المبيعات
+"The order's <b>Advance Paid</b> shows each prepayment in full, VAT included.",يعرض حقل <b>مسبقا المدفوعة</b> في الطلب كل دفعة مقدمة كاملة شاملة الضريبة.
+The setup is not finished: ask your administrator to set it in KSA Prepayment Settings.,الإعداد غير مكتمل: اطلب من مسؤول النظام تحديده في إعدادات الدفع المسبق.
+VAT Account,حساب ضريبة القيمة المضافة
+VAT Released,الضريبة المُعادة
+VAT Released By Invoices,الضريبة المُعادة بالفواتير
+VAT on Advance,ضريبة الدفعة المقدمة
+VAT on Advances Account,حساب ضريبة الدفعات المقدمة
+"VAT on Advances Account must be a ledger (not group) account of company {0}, in {1}.",يجب أن يكون حساب ضريبة الدفعات المقدمة حسابًا فرعيًا (ليس مجموعة) للشركة {0}، بعملة {1}.
+VAT on advance of {0} moved back to the VAT account in {1}.,أُعيدت ضريبة دفعة مقدمة بمبلغ {0} إلى حساب الضريبة في {1}.
+"VAT on advances used by Sales Invoice {0} ({1}), moved back to the VAT account.",ضريبة الدفعات المقدمة التي استخدمتها فاتورة المبيعات {0} ({1})، أُعيدت إلى حساب الضريبة.
+"A final invoice XML was issued for this Sales Invoice, so it cannot be cancelled. ZATCA rules ask for a credit note instead. This check can be turned off in {0}.",صدر ملف XML للفاتورة النهائية لفاتورة المبيعات هذه، لذا لا يمكن إلغاؤها. تشترط أنظمة ZATCA إصدار إشعار دائن بدلًا من الإلغاء. يمكن إيقاف هذا التحقق من {0}.
+A prepayment can only be deducted on an invoice with the same VAT category and rate.,لا يمكن خصم دفعة مقدمة إلا في فاتورة لها فئة الضريبة ونسبتها نفسها.
+Currency Mismatch,اختلاف العملة
+Final Invoice,الفاتورة النهائية
+Final Invoice Prepayment,دفعة مقدمة مخصومة في الفاتورة النهائية
+Final Invoice XML,ملف XML للفاتورة النهائية
+Final Invoice XML records cannot be deleted; they form the invoice chain.,لا يمكن حذف سجلات ملفات XML للفواتير النهائية؛ فهي تشكّل تسلسل الفواتير.
+"Final invoice XML generated (ICV {0}), with {1} of prepayments deducted, and attached to this invoice.",أُنشئ ملف XML للفاتورة النهائية (ICV {0}) مع خصم دفعات مقدمة بمبلغ {1}، وأُرفق بهذه الفاتورة.
+"Final invoice XML issued: {0}, ICV {1}, {2} of prepayments deducted. Not sent to Fatoora.",صدر ملف XML للفاتورة النهائية: {0}، ICV {1}، مع خصم دفعات مقدمة بمبلغ {2}. لم يُرسل إلى فاتورة.
+"For its final invoice XML, the Sales Invoice must have exactly one tax row (the VAT), On Net Total at {0}% as in template {1}.",لإصدار ملف XML للفاتورة النهائية، يجب أن يكون في فاتورة المبيعات صف ضريبة واحد فقط (ضريبة القيمة المضافة) على صافي الإجمالي بنسبة {0}% كما في القالب {1}.
+"Item {0} (row {1}) has a VAT rate of {2}%, and the invoice {3}%. The final invoice XML supports one VAT rate per invoice.",نسبة ضريبة الصنف {0} (الصف {1}) هي {2}%، ونسبة الفاتورة {3}%. يدعم ملف XML للفاتورة النهائية نسبة ضريبة واحدة لكل فاتورة.
+Payable Amount,المبلغ المستحق
+Prepaid Amount,المبلغ المدفوع مقدمًا
+Prepayment ... credited the customer with ... of the ... paid,الدفعة المقدمة ... قيّدت للعميل ... من أصل ... مدفوعة
+Prepayment Cannot Be Deducted,لا يمكن خصم الدفعة المقدمة
+Prepayment Invoice UUID,المعرّف الفريد لفاتورة الدفع المسبق
+"Prepayment {0} credited the customer with {1} of the {2} paid: it was submitted before the VAT on Advances Account was introduced, so its full amount, VAT included, can't be deducted. Remove it from the advances, or cancel and amend it.",قيّدت الدفعة المقدمة {0} للعميل {1} من أصل {2} مدفوعة: سُجّلت قبل إضافة حساب ضريبة الدفعات المقدمة، لذا لا يمكن خصم كامل مبلغها شاملًا الضريبة. احذفها من السلف، أو ألغها وعدّلها.
+"Prepayment {0} is VAT category {1} at {2}%, and the invoice category {3} at {4}%. A prepayment can only be deducted on an invoice with the same VAT category and rate.",فئة ضريبة الدفعة المقدمة {0} هي {1} بنسبة {2}%، وفئة الفاتورة {3} بنسبة {4}%. لا يمكن خصم دفعة مقدمة إلا في فاتورة لها فئة الضريبة ونسبتها نفسها.
+Prepayment {0} is in {1} and the invoice in {2}. Both must be in the same currency.,الدفعة المقدمة {0} بعملة {1} والفاتورة بعملة {2}. يجب أن تكونا بالعملة نفسها.
+Prepayments,الدفعات المقدمة
+Prepayments Deducted,الدفعات المقدمة المخصومة
+"Sales Invoice {0} deducts a prepayment, so its final invoice XML needs a Sales Taxes and Charges Template.",تخصم فاتورة المبيعات {0} دفعة مقدمة، لذا يحتاج ملف XML للفاتورة النهائية إلى قالب الضرائب والرسوم على المبيعات.
+Several VAT Rates,نسب ضريبة متعددة
+"Submitting the Sales Invoice that uses the advance creates its final invoice XML (type 388) with the prepayment deducted, attached to the invoice: <b>Final Invoice > Download XML</b>.",عند تسجيل فاتورة المبيعات التي تستخدم الدفعة يُنشأ ملف XML للفاتورة النهائية (النوع 388) مع خصم الدفعة المقدمة، ويُرفق بالفاتورة: <b>الفاتورة النهائية > تنزيل XML</b>.
+"That prepayment was made before the VAT on Advances Account existed: remove it from the invoice's advances, or cancel and amend it.",سُجّلت هذه الدفعة المقدمة قبل وجود حساب ضريبة الدفعات المقدمة: احذفها من سلف الفاتورة، أو ألغها وعدّلها.
+Use the same VAT template on the Sales Invoice as on the prepayment.,استخدم في فاتورة المبيعات قالب الضريبة نفسه المستخدم في الدفعة المقدمة.
+VAT Category Mismatch,اختلاف فئة الضريبة
+ZATCA needs the VAT total in SAR. Neither the invoice currency {0} nor the company currency is SAR.,تشترط ZATCA إجمالي الضريبة بالريال السعودي، وليست عملة الفاتورة {0} ولا عملة الشركة بالريال السعودي.

@@ -15,6 +15,9 @@ ksa_prepayment.guide.payment_entry_content = () => ({
 		),
 		__("The Tax Category of your VAT template has a <b>ZATCA Category (Prepayment XML)</b>."),
 		__(
+			"<b>VAT on Advances Account</b> is set in KSA Prepayment Settings. It holds the VAT of each prepayment until the Sales Invoice uses the advance."
+		),
+		__(
 			"Business customers have their VAT number in <b>Tax ID</b>, and an address with <b>Building Number</b> and <b>District</b>."
 		),
 	],
@@ -43,6 +46,15 @@ ksa_prepayment.guide.payment_entry_content = () => ({
 			"A submitted prepayment invoice cannot be cancelled; ZATCA rules ask for a credit note instead."
 		),
 		__(
+			"On save, a row <b>VAT on advance (ZATCA prepayment)</b> is added under <b>Deductions or Loss</b>: it lets the customer be credited with the whole paid amount. Leave it as it is."
+		),
+		__(
+			"On the Sales Invoice, <b>Get Advances Received</b> brings in the whole prepayment, VAT included (1,000 paid: 1,000). When the invoice is submitted, the VAT already declared on the advance is moved back to the VAT account by a Journal Entry, which is cancelled with the invoice."
+		),
+		__(
+			"Submitting the Sales Invoice that uses the advance creates its final invoice XML (type 388) with the prepayment deducted, attached to the invoice: <b>Final Invoice > Download XML</b>."
+		),
+		__(
 			"Prepayment invoices are numbered in sequence (ICV) for each company; all of them are listed in <b>Prepayment Invoice XML</b>."
 		),
 		__(
@@ -61,6 +73,10 @@ ksa_prepayment.guide.payment_entry_content = () => ({
 		[
 			__("Please create KSA Prepayment Settings... / Missing ZATCA Category"),
 			__("The setup is not finished: ask your administrator (see Before you start)."),
+		],
+		[
+			__("Please set the VAT on Advances Account..."),
+			__("The setup is not finished: ask your administrator to set it in KSA Prepayment Settings."),
 		],
 		[
 			__("Customer address is mandatory... / Invalid Customer Address"),
@@ -84,6 +100,9 @@ ksa_prepayment.guide.sales_order_content = () => ({
 			"<b>KSA Prepayment Settings</b> exist for your company, and the order's VAT template has a Tax Category with a <b>ZATCA Category (Prepayment XML)</b>."
 		),
 		__(
+			"<b>VAT on Advances Account</b> is set in KSA Prepayment Settings. It holds the VAT of each prepayment until the Sales Invoice uses the advance."
+		),
+		__(
 			"Business customers have their VAT number in <b>Tax ID</b>, and an address with <b>Building Number</b> and <b>District</b>."
 		),
 	],
@@ -105,7 +124,13 @@ ksa_prepayment.guide.sales_order_content = () => ({
 	],
 	notes: [
 		__(
-			"The order's <b>Advance Paid</b> shows prepayments <b>without VAT</b>: a 5,750 prepayment at 15% shows as 5,000, and the 750 VAT goes to the VAT account. This is normal."
+			"The order's <b>Advance Paid</b> shows each prepayment in full, VAT included."
+		),
+		__(
+			"On the Sales Invoice, <b>Get Advances Received</b> brings in the whole prepayment, VAT included (1,000 paid: 1,000). When the invoice is submitted, the VAT already declared on the advance is moved back to the VAT account by a Journal Entry, which is cancelled with the invoice."
+		),
+		__(
+			"Submitting the Sales Invoice that uses the advance creates its final invoice XML (type 388) with the prepayment deducted, attached to the invoice: <b>Final Invoice > Download XML</b>."
 		),
 		__(
 			"The button shows on submitted orders that are not closed, on hold or fully collected."
@@ -120,6 +145,14 @@ ksa_prepayment.guide.sales_order_content = () => ({
 		[
 			__("Please choose a Sales Taxes and Charges Template for the prepayment VAT."),
 			__("The order has no VAT template: pick one in the dialog."),
+		],
+		[
+			__("A prepayment can only be deducted on an invoice with the same VAT category and rate."),
+			__("Use the same VAT template on the Sales Invoice as on the prepayment."),
+		],
+		[
+			__("Prepayment ... credited the customer with ... of the ... paid"),
+			__("That prepayment was made before the VAT on Advances Account existed: remove it from the invoice's advances, or cancel and amend it."),
 		],
 		[
 			__("Pick a Mode of Payment with a default account..."),

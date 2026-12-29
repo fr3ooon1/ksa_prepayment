@@ -11,6 +11,8 @@
   "column_break_general",
   "invoice_mode",
   "block_cancellation",
+  "accounting_section",
+  "advance_vat_account",
   "seller_section",
   "seller_name",
   "vat_registration_number",
@@ -64,6 +66,19 @@
    "fieldname": "block_cancellation",
    "fieldtype": "Check",
    "label": "Block Cancelling Prepayment Invoices"
+  },
+  {
+   "fieldname": "accounting_section",
+   "fieldtype": "Section Break",
+   "label": "Accounting"
+  },
+  {
+   "description": "Holds the VAT of each prepayment until a Sales Invoice uses the advance. It lets the customer be credited with the whole amount paid, VAT included, so that the invoice gets all of it with Get Advances Received. Create a ledger account for it, for example \"VAT on Advances\" under Duties and Taxes.",
+   "fieldname": "advance_vat_account",
+   "fieldtype": "Link",
+   "label": "VAT on Advances Account",
+   "options": "Account",
+   "reqd": 1
   },
   {
    "fieldname": "seller_section",
@@ -173,7 +188,7 @@
    "link_fieldname": "settings"
   }
  ],
- "modified": "2026-12-19 10:00:00.000000",
+ "modified": "2026-12-29 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "KSA Prepayment",
  "name": "KSA Prepayment Settings",

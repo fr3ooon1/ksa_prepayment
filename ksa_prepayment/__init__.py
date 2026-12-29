@@ -1,7 +1,8 @@
 __version__ = '0.0.1'
 
-# UNTDID 1001 code ZATCA uses for a prepayment (advance payment) invoice
+# UNTDID 1001 codes ZATCA uses for a prepayment (advance payment) invoice and for a tax invoice
 PREPAYMENT_INVOICE_CODE = '386'
+TAX_INVOICE_CODE = '388'
 
 # KSA-2 invoice transaction codes
 STANDARD_TRANSACTION_CODE = '0100000'

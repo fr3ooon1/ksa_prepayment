@@ -23,6 +23,13 @@
   "column_break_amounts",
   "tax_category_code",
   "vat_rate",
+  "advance_vat_section",
+  "vat_account",
+  "advance_vat_account",
+  "column_break_advance_vat",
+  "advance_vat_amount",
+  "vat_released",
+  "vat_releases",
   "chain_section",
   "invoice_counter",
   "uuid",
@@ -153,6 +160,50 @@
    "read_only": 1
   },
   {
+   "fieldname": "advance_vat_section",
+   "fieldtype": "Section Break",
+   "label": "VAT on Advance"
+  },
+  {
+   "description": "Credited with the VAT of the prepayment.",
+   "fieldname": "vat_account",
+   "fieldtype": "Link",
+   "label": "VAT Account",
+   "options": "Account",
+   "read_only": 1
+  },
+  {
+   "description": "Debited with the same VAT, so that the customer is credited with the whole amount paid. Each Sales Invoice that uses the advance moves its share back to the VAT account.",
+   "fieldname": "advance_vat_account",
+   "fieldtype": "Link",
+   "label": "VAT on Advances Account",
+   "options": "Account",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_advance_vat",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "advance_vat_amount",
+   "fieldtype": "Currency",
+   "label": "VAT on Advance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vat_released",
+   "fieldtype": "Currency",
+   "label": "VAT Released By Invoices",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vat_releases",
+   "fieldtype": "Table",
+   "label": "Released By Sales Invoices",
+   "options": "Prepayment VAT Release",
+   "read_only": 1
+  },
+  {
    "fieldname": "chain_section",
    "fieldtype": "Section Break",
    "label": "Invoice Chain"
@@ -211,7 +262,7 @@
  "in_create": 1,
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-19 14:00:00.000000",
+ "modified": "2026-12-29 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "KSA Prepayment",
  "name": "Prepayment Invoice XML",

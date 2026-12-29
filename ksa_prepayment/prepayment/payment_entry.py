@@ -4,6 +4,7 @@ import frappe
 from frappe import _
 from frappe.utils import nowtime
 
+from ksa_prepayment.prepayment.advance_vat import set_advance_vat_deduction
 from ksa_prepayment.prepayment.amounts import validate_tax_rows
 from ksa_prepayment.prepayment.builder import (
     RECORD_DOCTYPE,
@@ -20,6 +21,8 @@ def is_prepayment(doc) -> bool:
 
 def validate(doc, method=None):
     if not is_prepayment(doc):
+        # Unticked after a save: take the VAT on advance deduction away with it
+        set_advance_vat_deduction(doc, None)
         return
 
     if doc.payment_type != 'Receive' or doc.party_type != 'Customer':
@@ -27,15 +30,19 @@ def validate(doc, method=None):
             _('A prepayment invoice must be a Receive Payment Entry from a Customer.'),
             title=_('Invalid Prepayment Invoice'),
         )
-    get_enabled_settings(doc.company)
+    settings = get_enabled_settings(doc.company)
 
     if not doc.ksa_pp_posting_time:
         doc.ksa_pp_posting_time = nowtime()
 
     validate_tax_rows(doc)
-    _, amounts = get_tax_and_amounts(doc)
+    _template_tax, amounts = get_tax_and_amounts(doc)
     if amounts.total <= 0:
         frappe.throw(_('The paid amount of a prepayment invoice must be above 0.'), title=_('Invalid Amount'))
+
+    # Credit the customer with the whole paid amount, VAT included, so that a Sales Invoice gets all of it as an
+    # advance (see advance_vat.py)
+    set_advance_vat_deduction(doc, settings)
 
 
 def on_submit(doc, method=None):

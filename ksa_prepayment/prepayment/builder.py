@@ -17,12 +17,14 @@ from ksa_prepayment import (
     SIMPLIFIED_TRANSACTION_CODE,
     STANDARD_TRANSACTION_CODE,
 )
+from ksa_prepayment.prepayment.advance_vat import get_advance_vat_row
 from ksa_prepayment.prepayment.amounts import PrepaymentAmounts, get_amounts, validate_vat_matches_rate
 from ksa_prepayment.prepayment.invoice_xml import invoice_hash, render_invoice_xml
 from ksa_prepayment.prepayment.tax_category import TemplateTax, get_template_tax
 
 SETTINGS_DOCTYPE = 'KSA Prepayment Settings'
 RECORD_DOCTYPE = 'Prepayment Invoice XML'
+FINAL_RECORD_DOCTYPE = 'Final Invoice XML'
 
 InvoiceType = Literal['Simplified', 'Standard']
 
@@ -167,6 +169,29 @@ def validate_standard_buyer(buyer: Buyer, customer_name: str) -> None:
         frappe.throw('<hr>'.join(messages), title=_('Invalid Customer Address'))
 
 
+def get_seller_context(settings) -> dict:
+    return {
+        'name': settings.seller_name,
+        'vat_number': settings.vat_registration_number,
+        'id_type': settings.seller_id_type,
+        'id_value': settings.seller_id,
+        'street': settings.street,
+        'additional_street': settings.additional_street or None,
+        'building_number': settings.building_number,
+        'district': settings.district,
+        'city': settings.city,
+        'postal_code': settings.postal_code,
+        'province': settings.province or None,
+        'country_code': (settings.country_code or 'SA').upper(),
+    }
+
+
+def get_buyer_context(buyer: Buyer) -> dict:
+    context = asdict(buyer)
+    context['has_address'] = buyer.has_address
+    return context
+
+
 def build_context(
     doc,
     settings,
@@ -182,8 +207,7 @@ def build_context(
     if doc.mode_of_payment:
         payment_means_code = frappe.db.get_value('Mode of Payment', doc.mode_of_payment, 'ksa_pp_payment_means_code')
 
-    buyer_context = asdict(buyer)
-    buyer_context['has_address'] = buyer.has_address
+    buyer_context = get_buyer_context(buyer)
     return {
         'invoice': {
             'id': doc.name,
@@ -197,20 +221,7 @@ def build_context(
             'previous_hash': previous_hash,
             'payment_means_code': payment_means_code or None,
         },
-        'seller': {
-            'name': settings.seller_name,
-            'vat_number': settings.vat_registration_number,
-            'id_type': settings.seller_id_type,
-            'id_value': settings.seller_id,
-            'street': settings.street,
-            'additional_street': settings.additional_street or None,
-            'building_number': settings.building_number,
-            'district': settings.district,
-            'city': settings.city,
-            'postal_code': settings.postal_code,
-            'province': settings.province or None,
-            'country_code': (settings.country_code or 'SA').upper(),
-        },
+        'seller': get_seller_context(settings),
         'buyer': buyer_context,
         'tax': asdict(template_tax.category),
         'amounts': asdict(amounts),
@@ -218,22 +229,41 @@ def build_context(
     }
 
 
-def _lock_chain(settings_name: str) -> tuple[int, str]:
+def lock_chain(settings_name: str) -> tuple[int, str]:
     """Lock the company's invoice chain until the transaction ends, and return the next ICV and the PIH.
 
-    Locking reads see the latest committed rows, so two Payment Entries submitted at the same time can't take the
-    same counter, whatever the isolation level.
+    Prepayment and final invoices share one chain. Locking reads see the latest committed rows, so two documents
+    submitted at the same time can't take the same counter, whatever the isolation level.
     """
     frappe.db.sql(f'select name from `tab{SETTINGS_DOCTYPE}` where name = %s for update', settings_name)
-    last = frappe.db.sql(
-        f"""select invoice_counter, invoice_hash from `tab{RECORD_DOCTYPE}`
-        where settings = %s order by invoice_counter desc limit 1 for update""",
-        settings_name,
-        as_dict=True,
-    )
+    last = []
+    for doctype in (RECORD_DOCTYPE, FINAL_RECORD_DOCTYPE):
+        last += frappe.db.sql(
+            f"""select invoice_counter, invoice_hash from `tab{doctype}`
+            where settings = %s order by invoice_counter desc limit 1 for update""",
+            settings_name,
+            as_dict=True,
+        )
     if not last:
         return 1, INITIAL_PREVIOUS_INVOICE_HASH
-    return last[0].invoice_counter + 1, last[0].invoice_hash
+    latest = max(last, key=lambda row: row.invoice_counter)
+    return latest.invoice_counter + 1, latest.invoice_hash
+
+
+def attach_xml(doc, xml: str) -> str:
+    """Attach the XML to the document as a private file and return its URL."""
+    file = frappe.get_doc(
+        {
+            'doctype': 'File',
+            'file_name': f'{doc.name}.xml',
+            'attached_to_doctype': doc.doctype,
+            'attached_to_name': doc.name,
+            'is_private': 1,
+            'content': xml,
+        }
+    )
+    file.insert(ignore_permissions=True)
+    return file.file_url
 
 
 def generate_prepayment_xml(doc):
@@ -245,12 +275,13 @@ def generate_prepayment_xml(doc):
     if invoice_type == 'Standard':
         validate_standard_buyer(buyer, doc.party)
 
-    counter, previous_hash = _lock_chain(settings.name)
+    counter, previous_hash = lock_chain(settings.name)
     invoice_uuid = str(uuid.uuid4())
     context = build_context(
         doc, settings, template_tax, amounts, buyer, invoice_type, counter, previous_hash, invoice_uuid
     )
     xml = render_invoice_xml(context)
+    advance_vat_row = get_advance_vat_row(doc)
 
     record = frappe.get_doc(
         {
@@ -273,21 +304,12 @@ def generate_prepayment_xml(doc):
             'total_amount': amounts.total,
             'vat_rate': amounts.rate,
             'tax_category_code': template_tax.category.code,
+            'vat_account': doc.taxes[0].account_head,
+            'advance_vat_account': advance_vat_row.account if advance_vat_row else None,
+            'advance_vat_amount': advance_vat_row.amount if advance_vat_row else 0,
             'invoice_xml': xml,
         }
     )
     record.insert(ignore_permissions=True)
-
-    file = frappe.get_doc(
-        {
-            'doctype': 'File',
-            'file_name': f'{doc.name}.xml',
-            'attached_to_doctype': doc.doctype,
-            'attached_to_name': doc.name,
-            'is_private': 1,
-            'content': xml,
-        }
-    )
-    file.insert(ignore_permissions=True)
-    record.db_set('xml_file', file.file_url)
+    record.db_set('xml_file', attach_xml(doc, xml))
     return record

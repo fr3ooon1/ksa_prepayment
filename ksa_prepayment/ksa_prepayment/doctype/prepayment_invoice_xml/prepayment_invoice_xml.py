@@ -15,6 +15,12 @@ class PrepaymentInvoiceXML(Document):
     if TYPE_CHECKING:
         from frappe.types import DF
 
+        from ksa_prepayment.ksa_prepayment.doctype.prepayment_vat_release.prepayment_vat_release import (
+            PrepaymentVATRelease,
+        )
+
+        advance_vat_account: DF.Link | None
+        advance_vat_amount: DF.Currency
         company: DF.Link | None
         currency: DF.Link | None
         customer: DF.Link | None
@@ -32,10 +38,16 @@ class PrepaymentInvoiceXML(Document):
         taxable_amount: DF.Currency
         total_amount: DF.Currency
         uuid: DF.Data | None
+        vat_account: DF.Link | None
         vat_amount: DF.Currency
+        vat_released: DF.Currency
+        vat_releases: DF.Table[PrepaymentVATRelease]
         vat_rate: DF.Percent
         xml_file: DF.Attach | None
     # end: auto-generated types
+
+    def validate(self):
+        self.vat_released = sum(row.amount for row in self.vat_releases)
 
     def on_trash(self):
         # The next invoice takes its counter and previous hash from the last record of the chain

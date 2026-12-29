@@ -1,0 +1,277 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:sales_invoice",
+ "creation": "2026-12-29 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sales_invoice",
+  "company",
+  "customer",
+  "settings",
+  "column_break_main",
+  "posting_date",
+  "issue_time",
+  "invoice_type",
+  "invoice_type_code",
+  "amounts_section",
+  "currency",
+  "taxable_amount",
+  "vat_amount",
+  "total_amount",
+  "column_break_amounts",
+  "prepaid_amount",
+  "payable_amount",
+  "tax_category_code",
+  "vat_rate",
+  "prepayments_section",
+  "prepayments",
+  "chain_section",
+  "invoice_counter",
+  "uuid",
+  "column_break_chain",
+  "invoice_hash",
+  "previous_invoice_hash",
+  "xml_section",
+  "xml_file",
+  "invoice_xml"
+ ],
+ "fields": [
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "read_only": 1,
+   "options": "Sales Invoice",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "read_only": 1,
+   "options": "Company",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "read_only": 1,
+   "options": "Customer",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "settings",
+   "fieldtype": "Link",
+   "label": "KSA Prepayment Settings",
+   "read_only": 1,
+   "options": "KSA Prepayment Settings",
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Invoice Date",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "issue_time",
+   "fieldtype": "Data",
+   "label": "Invoice Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "invoice_type",
+   "fieldtype": "Select",
+   "label": "Invoice Type",
+   "read_only": 1,
+   "options": "Simplified\nStandard",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "invoice_type_code",
+   "fieldtype": "Data",
+   "label": "Invoice Type Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amounts_section",
+   "fieldtype": "Section Break",
+   "label": "Amounts"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "read_only": 1,
+   "options": "Currency"
+  },
+  {
+   "fieldname": "taxable_amount",
+   "fieldtype": "Currency",
+   "label": "Taxable Amount",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "vat_amount",
+   "fieldtype": "Currency",
+   "label": "VAT Amount",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "Total With VAT",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "column_break_amounts",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "prepaid_amount",
+   "fieldtype": "Currency",
+   "label": "Prepaid Amount",
+   "read_only": 1,
+   "options": "currency",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "payable_amount",
+   "fieldtype": "Currency",
+   "label": "Payable Amount",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "tax_category_code",
+   "fieldtype": "Data",
+   "label": "VAT Category Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vat_rate",
+   "fieldtype": "Percent",
+   "label": "VAT Rate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "prepayments_section",
+   "fieldtype": "Section Break",
+   "label": "Prepayments Deducted"
+  },
+  {
+   "fieldname": "prepayments",
+   "fieldtype": "Table",
+   "label": "Prepayments",
+   "options": "Final Invoice Prepayment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "chain_section",
+   "fieldtype": "Section Break",
+   "label": "Invoice Chain"
+  },
+  {
+   "fieldname": "invoice_counter",
+   "fieldtype": "Int",
+   "label": "Invoice Counter (ICV)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "uuid",
+   "fieldtype": "Data",
+   "label": "UUID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_chain",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "invoice_hash",
+   "fieldtype": "Data",
+   "label": "Invoice Hash",
+   "read_only": 1
+  },
+  {
+   "fieldname": "previous_invoice_hash",
+   "fieldtype": "Data",
+   "label": "Previous Invoice Hash (PIH)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "xml_section",
+   "fieldtype": "Section Break",
+   "label": "XML"
+  },
+  {
+   "fieldname": "xml_file",
+   "fieldtype": "Attach",
+   "label": "XML File",
+   "read_only": 1
+  },
+  {
+   "fieldname": "invoice_xml",
+   "fieldtype": "Long Text",
+   "label": "Invoice XML",
+   "read_only": 1,
+   "hidden": 1,
+   "ignore_xss_filter": 1,
+   "print_hide": 1,
+   "report_hide": 1,
+   "description": "Kept as generated: the XSS filter would strip its tags."
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-29 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "KSA Prepayment",
+ "name": "Final Invoice XML",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "sales_invoice"
+}
